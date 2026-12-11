@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Lab · Lesson 12 — Past Simple II</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/rubik@latest/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/rubik@latest/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/rubik@latest/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/unbounded@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/css/unbounded@latest/800.css">
+<style>
+:root{
+  --paper:#F6EFE0; --paper2:#FFFDF4; --ink:#221C35; --ink-soft:#6B6380;
+  --red:#E8432E; --red-deep:#C22B1A; --blue:#2B4BD8; --blue-deep:#1D34A8;
+  --amber:#F5A31B; --green:#1F9D55; --berry:#C2338F; --teal:#0E8F9C;
+  --line:#E3D9C4; --ok-bg:#E4F5EA; --bad-bg:#FBE7E4; --hh:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Rubik','Segoe UI',system-ui,sans-serif; background:var(--paper); color:var(--ink);
+  line-height:1.55; padding-top:var(--hh); min-height:100vh; overflow-x:hidden;
+}
+body::after{
+  content:""; position:fixed; inset:0; z-index:990; pointer-events:none; opacity:.05; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.7'/></svg>");
+}
+.bg-deco{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  background:
+    radial-gradient(700px 480px at 88% -6%, rgba(245,163,27,.16), transparent 65%),
+    radial-gradient(760px 540px at -8% 34%, rgba(43,75,216,.10), transparent 65%),
+    radial-gradient(640px 460px at 70% 108%, rgba(232,67,46,.10), transparent 65%);
+}
+.bg-shape{position:absolute; opacity:.5; animation:floaty 11s ease-in-out infinite alternate}
+.bg-shape.s1{width:280px;height:280px;border:3px solid var(--red);border-radius:50%;top:12%;right:-110px;--rot:0deg}
+.bg-shape.s2{width:190px;height:26px;background:var(--blue);transform:rotate(-24deg);left:-60px;top:56%;--rot:-24deg;animation-delay:-4s}
+.bg-shape.s3{width:64px;height:64px;background:var(--amber);right:14%;bottom:9%;--rot:14deg;animation-delay:-7s}
+::selection{background:var(--amber);color:var(--ink)}
+*{scrollbar-width:thin;scrollbar-color:var(--red) var(--line)}
+::-webkit-scrollbar{width:11px;height:9px}
+::-webkit-scrollbar-track{background:var(--line);border-radius:8px}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:8px;border:2px solid var(--line)}
+::-webkit-scrollbar-thumb:hover{background:var(--red-deep)}
+button{font-family:inherit;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* ---------- header ---------- */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--paper2);
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:9px 18px 13px;
+  box-shadow:0 6px 22px rgba(34,28,53,.10)}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.brand-mark{width:38px;height:38px;background:var(--red);color:#fff;border:2.5px solid var(--ink);
+  border-radius:10px;display:grid;place-items:center;font:800 .78rem 'Unbounded';transform:rotate(-4deg);
+  box-shadow:3px 3px 0 var(--ink)}
+.brand-text strong{font:800 .92rem 'Unbounded';display:block;letter-spacing:.02em}
+.brand-text span{font-size:.72rem;font-weight:500;color:var(--ink-soft);display:block}
+.top-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.timer-pill{display:flex;align-items:center;gap:7px;border:2.5px solid var(--ink);border-radius:999px;
+  background:var(--ink);color:var(--paper);padding:4px 10px 4px 5px;box-shadow:3px 3px 0 rgba(34,28,53,.35)}
+.timer-pill.warn #timerText{color:var(--amber)} .timer-pill.danger #timerText{color:#FF7A66;animation:blink 1s steps(2) infinite}
+#timerText{font:800 1.02rem 'Unbounded';min-width:66px;text-align:center;letter-spacing:.03em}
+.icon-btn{width:30px;height:30px;border-radius:50%;border:none;background:var(--paper);color:var(--ink);
+  display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+.icon-btn:hover{transform:scale(1.12)} .icon-btn:active{transform:scale(.94)}
+#timerReset{background:transparent;color:var(--paper);font-size:1rem;width:26px;height:26px}
+.chip-btn{display:inline-flex;align-items:center;gap:7px;border:2px solid var(--ink);border-radius:999px;
+  background:var(--paper2);padding:7px 13px;font-weight:700;font-size:.82rem;cursor:pointer;
+  box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.chip-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.chip-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.chip-btn.off{opacity:.6;background:var(--line)}
+.switch .knob{width:30px;height:17px;border-radius:999px;background:var(--line);border:2px solid var(--ink);position:relative;transition:background .2s}
+.switch .knob::after{content:"";position:absolute;top:0;left:0;width:13px;height:13px;border-radius:50%;background:var(--ink);transition:left .2s}
+.switch.on .knob{background:var(--green)} .switch.on .knob::after{left:13px;background:#fff}
+.xp-pill{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);border-radius:999px;
+  background:var(--amber);padding:7px 13px;font:800 .82rem 'Unbounded';box-shadow:3px 3px 0 var(--ink)}
+.xp-pill.pop{animation:pop .45s}
+#certBtn{background:var(--green);color:#fff}
+.progress-track{position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--ink)}
+#progressFill{height:100%;width:0%;background:linear-gradient(90deg,var(--red),var(--amber),var(--green),var(--blue));transition:width .6s cubic-bezier(.2,.7,.2,1)}
+
+/* ---------- layout / rail ---------- */
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);gap:26px;max-width:1240px;
+  margin:0 auto;padding:26px 20px 90px;position:relative;z-index:1}
+#stageRail{position:sticky;top:calc(var(--hh) + 18px);align-self:start;display:flex;flex-direction:column;gap:7px;
+  max-height:calc(100vh - var(--hh) - 36px);overflow-y:auto;padding:4px 6px 12px 2px}
+.rail-item{display:grid;grid-template-columns:32px 1fr 22px;align-items:center;gap:10px;text-align:left;
+  border:2px solid transparent;border-radius:13px;background:transparent;padding:8px 9px;cursor:pointer;transition:all .18s}
+.rail-item:hover{background:var(--paper2);border-color:var(--line)}
+.rail-num{width:30px;height:30px;border-radius:9px;background:var(--c,var(--ink));color:#fff;border:2px solid var(--ink);
+  display:grid;place-items:center;font:800 .78rem 'Unbounded'}
+.rail-label{font-weight:700;font-size:.86rem;line-height:1.2}
+.rail-min{display:block;font-weight:500;font-size:.7rem;color:var(--ink-soft)}
+.rail-check{font-weight:800;color:var(--green);opacity:0;transform:scale(.4);transition:all .3s}
+.rail-item.done .rail-check{opacity:1;transform:scale(1)}
+.rail-item.active{background:var(--ink);border-color:var(--ink);box-shadow:4px 4px 0 var(--red)}
+.rail-item.active .rail-label{color:var(--paper)} .rail-item.active .rail-min{color:#B9B2CC}
+
+/* ---------- stages / typography ---------- */
+.stage{display:none}
+.stage.active{display:block}
+.stage.active>*{animation:rise .5s both}
+.stage.active>*:nth-child(2){animation-delay:.06s}.stage.active>*:nth-child(3){animation-delay:.12s}
+.stage.active>*:nth-child(4){animation-delay:.18s}.stage.active>*:nth-child(5){animation-delay:.24s}
+.stage.active>*:nth-child(6){animation-delay:.3s}.stage.active>*:nth-child(7){animation-delay:.36s}
+.stage-head{margin-bottom:18px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:800 .7rem 'Unbounded';letter-spacing:.14em;
+  text-transform:uppercase;color:var(--c,var(--red))}
+.kicker::before{content:"";width:11px;height:11px;background:var(--c,var(--red));border:2px solid var(--ink)}
+.done-chip{display:inline-block;margin-left:10px;background:var(--ok-bg);color:var(--green);border:2px solid var(--green);
+  border-radius:999px;padding:2px 10px;font:700 .7rem 'Rubik';letter-spacing:.04em;vertical-align:middle}
+.stage h2{font:800 clamp(1.35rem,2.6vw,1.9rem) 'Unbounded';margin:8px 0 2px;line-height:1.2}
+.stage-sub{color:var(--ink-soft);font-weight:500;font-size:.95rem}
+.stage-goal{margin-top:10px;background:var(--paper2);border:2px solid var(--ink);border-left:8px solid var(--c,var(--red));
+  border-radius:12px;padding:10px 14px;font-weight:500;font-size:.92rem;box-shadow:4px 4px 0 rgba(34,28,53,.16)}
+.card{background:var(--paper2);border:2.5px solid var(--ink);border-radius:17px;padding:20px;
+  box-shadow:6px 6px 0 rgba(34,28,53,.85);margin-bottom:18px}
+.card h3{font:800 1.02rem 'Unbounded';margin-bottom:10px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.card h3 .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--c,var(--blue));color:#fff;
+  border:2px solid var(--ink);display:grid;place-items:center;font:800 .75rem 'Unbounded'}
+.instr{font-size:.93rem;color:var(--ink-soft);margin-bottom:12px}
+.ru{color:var(--ink-soft);font-size:.88rem}
+body.no-ru .ru{display:none!important}
+.tip{background:#FFF6DF;border:2px dashed var(--amber);border-radius:12px;padding:10px 14px;font-size:.9rem;margin-top:14px}
+.tip b{color:var(--red-deep)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:2.5px solid var(--ink);
+  border-radius:12px;background:var(--paper2);font-weight:700;font-size:.93rem;cursor:pointer;
+  box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s,background .2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-red{background:var(--red);color:#fff}.btn-blue{background:var(--blue);color:#fff}
+.btn-green{background:var(--green);color:#fff}.btn-amber{background:var(--amber)}
+.btn-sm{padding:7px 12px;font-size:.82rem;box-shadow:3px 3px 0 var(--ink);border-width:2px}
+.btn-big{padding:15px 26px;font:800 1rem 'Unbounded';border-radius:14px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.msg{font-weight:700;font-size:.92rem;margin-top:12px;min-height:1.3em}
+.msg.good{color:var(--green)}.msg.bad{color:var(--red-deep)}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:999px;
+  padding:6px 13px;background:var(--paper2);font-weight:700;font-size:.82rem}
+.opt{display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:12px 14px;border:2px solid var(--ink);
+  border-radius:12px;background:#fff;cursor:pointer;font:500 .98rem 'Rubik';box-shadow:3px 3px 0 var(--ink);
+  transition:transform .15s,box-shadow .15s,background .2s;margin-bottom:9px}
+.opt:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.opt .key{width:27px;height:27px;flex:0 0 27px;border-radius:8px;background:var(--blue);color:#fff;display:grid;
+  place-items:center;font:800 .72rem 'Unbounded'}
+.opt.correct{background:var(--ok-bg);border-color:var(--green);box-shadow:3px 3px 0 var(--green)}
+.opt.correct .key{background:var(--green)}
+.opt.wrong{background:var(--bad-bg);border-color:var(--red);box-shadow:3px 3px 0 var(--red);animation:shake .4s}
+.opt.wrong .key{background:var(--red)}
+.opt.dim{opacity:.5;pointer-events:none}
+.opt[disabled]{cursor:default;pointer-events:none}
+
+/* ---------- welcome ---------- */
+.welcome-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start}
+.poster{position:relative;padding:26px 24px 28px;overflow:hidden}
+.ribbon{display:inline-block;background:var(--red);color:#fff;padding:7px 15px;transform:rotate(-2deg);
+  font:800 .74rem 'Unbounded';letter-spacing:.16em;box-shadow:4px 4px 0 var(--ink);border:2px solid var(--ink)}
+.poster h1{font:800 clamp(2.1rem,5.2vw,3.4rem) 'Unbounded';line-height:1.04;margin:18px 0 6px;letter-spacing:-.01em}
+.poster h1 em{font-style:normal;color:var(--red)}
+.poster .lead{font-size:1.02rem;font-weight:500;color:var(--ink-soft);max-width:46ch}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+.stamp{position:absolute;top:18px;right:18px;width:92px;height:92px;border:3px solid var(--red);color:var(--red);
+  border-radius:50%;display:grid;place-items:center;text-align:center;font:800 .68rem 'Unbounded';line-height:1.3;
+  transform:rotate(11deg);opacity:.92;background:rgba(255,253,244,.6)}
+.float-chip{position:absolute;border:2px solid var(--ink);border-radius:999px;background:#fff;padding:5px 12px;
+  font:700 .78rem 'Rubik';box-shadow:3px 3px 0 var(--ink);animation:floaty 7s ease-in-out infinite alternate}
+.float-chip b{color:var(--red)}
+.fc-a{right:26px;bottom:118px;--rot:5deg}
+.fc-b{right:120px;bottom:66px;--rot:-4deg;animation-delay:-2.5s}
+.fc-c{right:30px;bottom:22px;--rot:3deg;animation-delay:-5s}
+.plan-row{display:grid;grid-template-columns:32px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1.5px dashed var(--line)}
+.plan-row:last-child{border-bottom:none}
+.plan-num{width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;border:2px solid var(--ink);
+  display:grid;place-items:center;font:800 .72rem 'Unbounded'}
+.plan-t{font-weight:700;font-size:.9rem;line-height:1.25}
+.plan-t .ru{display:block;font-weight:500;font-size:.76rem}
+.plan-min{font:800 .74rem 'Unbounded';color:var(--ink-soft)}
+.goals li{list-style:none;padding:7px 0 7px 30px;position:relative;font-weight:500;font-size:.94rem;border-bottom:1.5px dashed var(--line)}
+.goals li:last-child{border-bottom:none}
+.goals li::before{content:"✓";position:absolute;left:2px;top:7px;width:20px;height:20px;background:var(--green);color:#fff;
+  border-radius:6px;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.how li{list-style:none;padding:6px 0;font-size:.9rem;font-weight:500}
+.small-print{text-align:center;color:var(--ink-soft);font-size:.78rem;margin-top:26px}
+.small-print button{background:none;border:none;color:var(--red-deep);font-weight:700;cursor:pointer;text-decoration:underline;font-size:.78rem}
+
+/* ---------- stage 1 : sort ---------- */
+.rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.rule-cell{border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:#fff;font-size:.88rem}
+.rule-cell b{display:block;font:800 .8rem 'Unbounded';color:var(--c,var(--blue));margin-bottom:3px}
+.sort-buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.bucket{border:2.5px dashed var(--c);border-radius:14px;padding:10px;min-height:130px;transition:transform .15s,box-shadow .15s}
+.bucket.armed{cursor:pointer;border-style:solid;box-shadow:0 0 0 4px rgba(245,163,27,.35)}
+.bucket.armed:hover{transform:scale(1.03)}
+.bucket-t{--c:var(--red);background:#FDECE9}.bucket-d{--c:var(--blue);background:#EAEEFC}.bucket-id{--c:var(--green);background:#E7F5EC}
+.bucket h4{font:800 1rem 'Unbounded';color:var(--c);text-align:center}
+.bucket .ru{display:block;text-align:center;font-size:.72rem;margin-bottom:8px}
+.bucket-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:44px}
+#sortPool{display:flex;flex-wrap:wrap;gap:9px;padding:12px;border:2px solid var(--line);border-radius:14px;background:#fff;min-height:60px}
+.schip{padding:8px 13px;border:2px solid var(--ink);border-radius:10px;background:#fff;font-weight:700;font-size:.9rem;
+  cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s,background .2s}
+.schip:hover{transform:translateY(-2px)}
+.schip.sel{background:var(--amber);transform:translate(-1px,-3px);box-shadow:4px 5px 0 var(--ink)}
+.schip.ok{border-color:var(--green);background:var(--ok-bg);box-shadow:2px 2px 0 var(--green)}
+.schip.bad{border-color:var(--red);background:var(--bad-bg);box-shadow:2px 2px 0 var(--red);animation:shake .4s}
+.spell-row{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:10px 0;border-bottom:1.5px dashed var(--line)}
+.spell-row:last-child{border-bottom:none}
+.spell-q{font:800 .95rem 'Unbounded';min-width:96px}
+.spell-opt{padding:7px 13px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-weight:700;font-size:.86rem;
+  cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:all .15s}
+.spell-opt:hover{transform:translateY(-2px)}
+.spell-opt.correct{background:var(--ok-bg);border-color:var(--green);box-shadow:2px 2px 0 var(--green)}
+.spell-opt.wrong{background:var(--bad-bg);border-color:var(--red);animation:shake .4s}
+.spell-opt.dim{opacity:.5;pointer-events:none}
+
+/* ---------- stage 2 : flashcards ---------- */
+.flash-layout{display:grid;grid-template-columns:minmax(0,440px) 1fr;gap:22px;align-items:start}
+.flash-scene{perspective:1200px;width:100%;height:290px}
+.flashcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1);cursor:pointer}
+.flashcard.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--ink);
+  border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:20px;text-align:center}
+.fc-front{background:var(--paper2);box-shadow:7px 7px 0 var(--blue)}
+.fc-back{background:var(--ink);color:var(--paper);transform:rotateY(180deg);box-shadow:7px 7px 0 var(--red)}
+.fc-tag{font:800 .62rem 'Unbounded';letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.fc-back .fc-tag{color:var(--amber)}
+.fc-word{font:800 clamp(2rem,5vw,2.7rem) 'Unbounded';line-height:1.1}
+.fc-back .fc-word{color:var(--amber)}
+.fc-ipa{font-weight:500;color:#B9B2CC;font-size:.95rem}
+.fc-ex{font-size:.98rem;font-weight:500;max-width:34ch}
+.fc-hint{font-size:.72rem;color:var(--ink-soft);position:absolute;bottom:10px;left:0;right:0}
+.fc-back .fc-hint{color:#8F87A8}
+.fc-say{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);
+  background:var(--amber);font-size:1rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .15s}
+.fc-say:hover{transform:scale(1.12)}
+.fc-known{position:absolute;top:12px;left:12px;background:var(--green);color:#fff;border:2px solid var(--ink);
+  border-radius:999px;padding:2px 10px;font:700 .7rem 'Rubik'}
+.flash-meta{display:flex;justify-content:space-between;font-weight:700;font-size:.84rem;margin-bottom:9px}
+.flash-meta span:last-child{color:var(--green)}
+#fcChips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.fchip{border:2px solid var(--ink);border-radius:999px;padding:5px 11px;font:700 .78rem 'Rubik';background:#fff;cursor:pointer;transition:all .15s}
+.fchip:hover{transform:translateY(-2px)}
+.fchip.known{background:var(--ok-bg);border-color:var(--green)}
+.fchip.cur{background:var(--ink);color:var(--paper)}
+
+/* ---------- stage 3 : matching ---------- */
+.match-stats{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}
+#matchGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mcard{min-height:78px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;font:600 1.02rem 'Unbounded';
+  cursor:pointer;box-shadow:4px 4px 0 var(--ink);position:relative;padding:20px 8px 10px;transition:transform .15s,background .2s}
+.mcard:hover{transform:translate(-1px,-2px)}
+.mcard .tag{position:absolute;top:5px;left:8px;font:700 .56rem 'Rubik';letter-spacing:.1em}
+.mcard.base .tag{color:var(--blue)} .mcard.past .tag{color:var(--red)}
+.mcard.sel{background:var(--amber);transform:translate(-2px,-3px);box-shadow:5px 6px 0 var(--ink)}
+.mcard.matched{background:var(--ok-bg);border-color:var(--green);box-shadow:3px 3px 0 var(--green);cursor:default;opacity:.85}
+.mcard.matched::after{content:"✓";position:absolute;top:4px;right:8px;color:var(--green);font-weight:800}
+.mcard.bad{background:var(--bad-bg);border-color:var(--red);animation:shake .45s}
+
+/* ---------- stage 4 : gaps ---------- */
+.gap-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1.5px dashed var(--line)}
+.gap-row:last-of-type{border-bottom:none}
+.gap-sentence{font-size:1rem;font-weight:500;display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.gap-verb{color:var(--blue);font-weight:700}
+.gap-input{width:118px;padding:7px 10px;border:2px solid var(--ink);border-radius:10px;background:#fff;
+  font:700 .95rem 'Rubik';color:var(--ink);text-align:center;transition:all .2s}
+.gap-input.ok{border-color:var(--green);background:var(--ok-bg)}
+.gap-input.bad{border-color:var(--red);background:var(--bad-bg);animation:shake .4s}
+.gap-ru{width:100%;font-size:.82rem}
+.gap-reveal{border:none;background:none;cursor:pointer;font-size:.95rem;opacity:.65;transition:opacity .15s}
+.gap-reveal:hover{opacity:1}
+
+/* ---------- stage 5 : reading ---------- */
+.read-text{font-size:1.06rem;line-height:1.85;font-weight:400}
+.read-text .v-reg{color:var(--blue-deep);font-weight:700;border-bottom:2.5px solid var(--blue);padding-bottom:1px}
+.read-text .v-irr{color:var(--red-deep);font-weight:700;border-bottom:2.5px solid var(--red);padding-bottom:1px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;font-weight:700;margin-top:12px}
+.legend .dot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.read-ru{margin-top:12px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.q-group{padding:12px 0;border-bottom:1.5px dashed var(--line)}
+.q-group:last-child{border-bottom:none}
+.q-group h4{font-size:.98rem;margin-bottom:3px}
+.q-group .ru{display:block;margin-bottom:9px}
+
+/* ---------- stage 6 : break ---------- */
+.break-card{text-align:center;padding:34px 22px}
+.break-time{font:800 clamp(3rem,9vw,4.4rem) 'Unbounded';color:var(--teal);letter-spacing:.02em;line-height:1.1}
+.breath-wrap{position:relative;width:150px;height:150px;margin:22px auto}
+.breath-circle{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 30%,#7FD4DC,var(--teal) 62%,var(--blue-deep));
+  border:3px solid var(--ink);animation:breath 8s ease-in-out infinite;box-shadow:6px 6px 0 rgba(34,28,53,.5)}
+.breath-label{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:800 .8rem 'Unbounded';text-shadow:0 1px 4px rgba(0,0,0,.4)}
+.breath-label span{position:absolute;animation:breathTxtA 8s infinite}
+.breath-label span:last-child{animation-name:breathTxtB}
+.break-tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:9px;margin-top:22px;text-align:left}
+.break-tips div{border:2px solid var(--line);border-radius:11px;padding:9px 12px;font-size:.86rem;font-weight:500;background:#fff}
+
+/* ---------- stage 7 : builder ---------- */
+.build-ru{font:700 1.05rem 'Rubik';color:var(--berry);margin-bottom:12px}
+.answer-zone{min-height:66px;border:2.5px dashed rgba(34,28,53,.45);border-radius:14px;padding:11px;display:flex;
+  flex-wrap:wrap;gap:8px;background:#fff;margin-bottom:14px;transition:all .2s}
+.answer-zone.ok{border-color:var(--green);border-style:solid;background:var(--ok-bg)}
+.answer-zone.bad{animation:shake .4s;border-color:var(--red)}
+.answer-zone .placeholder{color:var(--ink-soft);font-size:.88rem;font-weight:500;align-self:center}
+#buildBank{display:flex;flex-wrap:wrap;gap:9px;min-height:48px}
+.wchip{padding:9px 15px;border:2px solid var(--ink);border-radius:11px;background:#fff;font:700 .95rem 'Rubik';
+  cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s}
+.wchip:hover{transform:translateY(-3px)}
+.wchip.in-answer{background:var(--amber)}
+
+/* ---------- stage 8 : speaking ---------- */
+.speak-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.speak-card{border:2.5px solid var(--ink);border-radius:15px;background:#fff;padding:16px;box-shadow:4px 4px 0 rgba(34,28,53,.7);transition:all .2s}
+.speak-card.done{background:var(--ok-bg);border-color:var(--green);box-shadow:4px 4px 0 var(--green)}
+.speak-q{font:800 .95rem 'Unbounded';line-height:1.35;margin-bottom:4px}
+.speak-model{display:flex;align-items:flex-start;gap:9px;background:var(--paper);border:2px solid var(--line);
+  border-radius:11px;padding:9px 11px;font-size:.88rem;margin:10px 0}
+.speak-model button{flex:0 0 32px;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);background:var(--amber);
+  cursor:pointer;font-size:.85rem;transition:transform .15s}
+.speak-model button:hover{transform:scale(1.12)}
+.check{display:flex;gap:10px;align-items:center;border:2px solid var(--ink);border-radius:11px;padding:9px 12px;
+  cursor:pointer;background:#fff;font-weight:700;font-size:.86rem;transition:all .2s}
+.check input{width:19px;height:19px;accent-color:var(--green);cursor:pointer}
+.check.done{background:var(--green);color:#fff;border-color:var(--ink)}
+.challenge{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ring-wrap{position:relative;width:132px;height:132px;flex:0 0 132px}
+.ring-num{position:absolute;inset:0;display:grid;place-items:center;font:800 1.7rem 'Unbounded';color:var(--red)}
+.phrase-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* ---------- stage 9 : quiz ---------- */
+.qdots{display:flex;gap:7px;margin-bottom:16px;flex-wrap:wrap}
+.qdot{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink);background:#fff;transition:all .2s}
+.qdot.done{background:var(--green);border-color:var(--green)}
+.qdot.miss{background:var(--red);border-color:var(--red)}
+.qdot.cur{background:var(--amber);transform:scale(1.25)}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.quiz-count{font:800 .8rem 'Unbounded';color:var(--ink-soft)}
+.streak{background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;
+  font:800 .78rem 'Unbounded';animation:pop .4s}
+.quiz-q{font:800 1.15rem 'Unbounded';line-height:1.4;margin-bottom:16px}
+.why-box{border:2px solid var(--ink);border-left:8px solid var(--amber);border-radius:12px;background:#FFF6DF;
+  padding:11px 14px;font-size:.92rem;margin-top:6px;animation:rise .35s both}
+.result-wrap{text-align:center;padding:10px 0}
+.result-ring{position:relative;width:170px;height:170px;margin:0 auto 14px}
+.result-score{position:absolute;inset:0;display:grid;place-items:center;font:800 2rem 'Unbounded'}
+.result-grade{font:800 1.3rem 'Unbounded';margin-bottom:8px}
+.result-stats{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.wrong-review{text-align:left;border-top:2px dashed var(--line);margin-top:16px;padding-top:14px}
+.wrong-review li{list-style:none;padding:8px 0;border-bottom:1.5px dashed var(--line);font-size:.9rem}
+.wrong-review li b{color:var(--green)}
+
+/* ---------- stage nav ---------- */
+.stage-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;
+  border-top:2.5px solid var(--ink);padding-top:18px;flex-wrap:wrap}
+#navInfo{font-weight:700;font-size:.82rem;color:var(--ink-soft);text-align:center;flex:1;min-width:150px}
+#navInfo.over{color:var(--red-deep)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(34,28,53,.58);backdrop-filter:blur(3px)}
+.modal-card{position:relative;max-width:730px;width:100%;max-height:88vh;overflow-y:auto;background:var(--paper);
+  border:3px solid var(--ink);border-radius:20px;box-shadow:10px 10px 0 rgba(34,28,53,.8);padding:26px;animation:rise .35s both}
+.modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);
+  background:var(--red);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink);z-index:2}
+.cert{border:3px solid var(--ink);border-radius:15px;background:var(--paper2);padding:26px 20px;text-align:center;
+  position:relative;overflow:hidden;margin:16px 0}
+.cert::before{content:"";position:absolute;top:0;left:0;width:130px;height:130px;background:var(--red);clip-path:polygon(0 0,100% 0,0 100%)}
+.cert::after{content:"";position:absolute;bottom:-46px;right:-46px;width:130px;height:130px;border-radius:50%;background:var(--blue);opacity:.9}
+.cert-k{font:800 .68rem 'Unbounded';letter-spacing:.22em;color:var(--ink-soft)}
+.cert-title{font:800 1.7rem 'Unbounded';color:var(--red);margin:6px 0 2px}
+.cert-name{font:600 1.5rem 'Unbounded';margin:12px 0 4px;position:relative;z-index:1}
+.cert-name-bar{width:120px;height:5px;background:var(--amber);margin:0 auto 12px;border-radius:3px}
+.cert-line{font-size:.92rem;font-weight:500}
+.cert-course{font:800 .95rem 'Unbounded';color:var(--blue);margin:4px 0}
+.cert-meta{font-size:.82rem;color:var(--ink-soft);margin-top:10px}
+.cert-stamp{position:absolute;bottom:16px;left:18px;width:74px;height:74px;border:3px solid var(--red);border-radius:50%;
+  color:var(--red);display:grid;place-items:center;font:800 .62rem 'Unbounded';transform:rotate(-12deg);line-height:1.3;text-align:center}
+.field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.field input[type=text]{width:100%;padding:10px 13px;border:2px solid var(--ink);border-radius:11px;background:#fff;font:600 1rem 'Rubik'}
+.field textarea{width:100%;min-height:130px;padding:12px 13px;border:2px solid var(--ink);border-radius:11px;background:#fff;
+  font:400 .95rem 'Rubik';resize:vertical;line-height:1.6}
+.modal-stats{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.hr{border:none;border-top:2px dashed var(--line);margin:20px 0}
+.danger-link{background:none;border:none;color:var(--red-deep);font-weight:700;cursor:pointer;text-decoration:underline;font-size:.82rem}
+
+/* ---------- toasts / fx ---------- */
+#toasts{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:1200;display:flex;flex-direction:column;
+  gap:10px;width:min(92vw,440px)}
+.toast{display:flex;align-items:center;gap:10px;background:var(--paper2);border:2px solid var(--ink);
+  border-left:9px solid var(--green);border-radius:13px;padding:12px 14px;font-weight:600;font-size:.9rem;
+  box-shadow:5px 5px 0 rgba(34,28,53,.85);animation:toastIn .3s both}
+.toast.warn{border-left-color:var(--amber)} .toast.info{border-left-color:var(--blue)} .toast.error{border-left-color:var(--red)}
+.toast span{flex:1}
+.toast.out{animation:toastOut .3s both}
+#fxCanvas{position:fixed;inset:0;z-index:1300;pointer-events:none}
+
+/* ---------- keyframes ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.28)}100%{transform:scale(1)}}
+@keyframes floaty{from{transform:translateY(0) rotate(var(--rot,0deg))}to{transform:translateY(-13px) rotate(var(--rot,0deg))}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes breath{0%,100%{transform:scale(.82)}50%{transform:scale(1.12)}}
+@keyframes breathTxtA{0%,44%{opacity:1}50%,94%{opacity:0}100%{opacity:1}}
+@keyframes breathTxtB{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+@keyframes toastIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes toastOut{to{opacity:0;transform:translateY(14px)}}
+
+/* ---------- responsive ---------- */
+@media (max-width:1020px){.welcome-grid{grid-template-columns:1fr}.flash-layout{grid-template-columns:1fr}}
+@media (max-width:920px){
+  .layout{grid-template-columns:1fr;gap:14px;padding-top:12px}
+  #stageRail{position:sticky;top:var(--hh);z-index:60;flex-direction:row;overflow-x:auto;overflow-y:hidden;
+    max-height:none;background:var(--paper);padding:9px 4px;border-bottom:2px solid var(--line);gap:8px}
+  .rail-item{flex:0 0 auto;grid-template-columns:28px auto 16px;padding:6px 10px;border-color:var(--line);background:var(--paper2)}
+  .rail-num{width:26px;height:26px;font-size:.68rem}
+  .rail-min{display:none}.rail-label{font-size:.78rem;white-space:nowrap}
+  .speak-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .brand-text span{display:none}
+  .chip-btn .lbl{display:none}
+  #matchGrid{grid-template-columns:repeat(3,1fr)}
+  .sort-buckets{grid-template-columns:1fr}
+  .bucket{min-height:96px}
+  .float-chip{display:none}
+  .ribbon{font-size:.6rem;padding:6px 10px;letter-spacing:.1em}
+  .stamp{width:64px;height:64px;font-size:.5rem;top:10px;right:10px}
+  .card{padding:16px}
+  .stage-nav{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true">
+  <div class="bg-shape s1"></div><div class="bg-shape s2"></div><div class="bg-shape s3"></div>
+</div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+<header id="topbar">
+  <div class="brand">
+    <div class="brand-mark">L12</div>
+    <div class="brand-text"><strong>English Lab</strong><span>Past Simple II · Irregular verbs · RU → EN</span></div>
+  </div>
+  <div class="top-controls">
+    <div class="timer-pill" id="timerPill" title="Lesson timer — 90 minutes">
+      <button class="icon-btn" id="timerToggle" aria-label="Start or pause the lesson timer"></button>
+      <span id="timerText">90:00</span>
+      <button class="icon-btn" id="timerReset" aria-label="Reset timer" title="Reset to 90:00">↺</button>
+    </div>
+    <button class="chip-btn" id="soundBtn" aria-pressed="true" title="Sound on / off">🔊<span class="lbl">Sound</span></button>
+    <button class="chip-btn switch on" id="ruBtn" aria-pressed="true" title="Show / hide Russian hints"><span class="knob"></span>RU<span class="lbl">&nbsp;hints</span></button>
+    <div class="xp-pill" id="xpPill" title="Experience points">⚡<span id="xpVal">0</span>&nbsp;XP</div>
+    <button class="chip-btn" id="certBtn" hidden title="Your certificate & homework">🎓<span class="lbl">Certificate</span></button>
+  </div>
+  <div class="progress-track"><div id="progressFill"></div></div>
+</header>
+
+<div class="layout">
+  <nav id="stageRail" aria-label="Lesson stages"></nav>
+  <main id="main">
+
+    <!-- ============ STAGE 0 : WELCOME ============ -->
+    <section class="stage active" data-stage="0">
+      <div class="welcome-grid">
+        <div class="card poster">
+          <div class="stamp">A1<br>BEGINNER<br>90 MIN</div>
+          <span class="ribbon">ENGLISH LAB · LESSON 12</span>
+          <h1>PAST<br>SIMPLE <em>II</em></h1>
+          <p class="lead">Irregular verbs — talk about yesterday like a pro.<br><span class="ru">Неправильные глаголы: учимся говорить о прошлом.</span></p>
+          <div class="meta-row">
+            <span class="chip">⏱ 90 minutes</span><span class="chip">📗 A1 · adult beginner</span>
+            <span class="chip">🆕 12 new verbs</span><span class="chip">🇷🇺 Russian support</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-red btn-big" id="startBtn">▶ Start the lesson</button>
+            <span class="chip">⚡ XP for every correct answer</span>
+          </div>
+          <div class="float-chip fc-a">go → <b>went</b></div>
+          <div class="float-chip fc-b">eat → <b>ate</b></div>
+          <div class="float-chip fc-c">buy → <b>bought</b></div>
+        </div>
+        <div class="card">
+          <h3><span class="n" style="--c:var(--red)">🗺</span>Today's plan <span class="chip" style="margin-left:auto">Σ 90 min</span></h3>
+          <div id="planList"></div>
+        </div>
+      </div>
+      <div class="welcome-grid" style="margin-top:18px">
+        <div class="card">
+          <h3><span class="n" style="--c:var(--green)">🎯</span>By the end of this class you can…</h3>
+          <ul class="goals">
+            <li>say what you did yesterday using <b>12 irregular verbs</b> (went, had, saw…)</li>
+            <li>remember last lesson: <b>regular verbs + -ed</b> and the sounds /t/, /d/, /ɪd/</li>
+            <li>understand a short story about someone's Saturday</li>
+            <li>build your own sentences about the past and answer 4 personal questions</li>
+          </ul>
+          <div class="tip">📌 <b>Last lesson:</b> Past Simple — regular verbs (<i>worked, played, wanted</i>). Today we start with a quick 10-minute revision, then meet the irregulars. <span class="ru">Сначала коротко повторяем прошлый урок, потом — новая тема.</span></div>
+        </div>
+        <div class="card">
+          <h3><span class="n" style="--c:var(--blue)">💡</span>How this class works</h3>
+          <ul class="how">
+            <li>1️⃣ Follow stages <b>1 → 9</b> in the menu. The timer keeps your 90 minutes.</li>
+            <li>2️⃣ Press <b>🔊</b> anywhere to hear English pronunciation.</li>
+            <li>3️⃣ <b>RU hints</b> switch (top bar) shows or hides Russian translations.</li>
+            <li>4️⃣ Earn ⚡ XP, finish the quiz and download your <b>certificate 🎓</b>.</li>
+            <li>5️⃣ Your progress is saved automatically — you can come back later.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small-print">English Lab · Lesson 12 · for an adult beginner (native language: Russian) · <button id="resetLink">reset lesson</button></p>
+    </section>
+
+    <!-- ============ STAGE 1 : REVISION ============ -->
+    <section class="stage" data-stage="1" style="--c:var(--amber)">
+      <div class="stage-head">
+        <span class="kicker">Stage 1 · 10 min · revision<span class="done-chip" id="done-1" hidden>✓ done</span></span>
+        <h2>Warm-up: regular verbs</h2>
+        <p class="stage-sub ru">Разминка: повторяем правильные глаголы из прошлого урока</p>
+        <p class="stage-goal">🎯 Remember last lesson: how we add <b>-ed</b> — and how we say it.</p>
+      </div>
+      <div class="card">
+        <h3><span class="n" style="--c:var(--amber)">📖</span>Quick memory refresh</h3>
+        <div class="rule-grid">
+          <div class="rule-cell" style="--c:var(--blue)"><b>+ -ed</b>work → work<b>ed</b>, watch → watch<b>ed</b><span class="ru">обычно просто + -ed</span></div>
+          <div class="rule-cell" style="--c:var(--green)"><b>+ -d</b>live → live<b>d</b>, like → like<b>d</b><span class="ru">если уже есть -e, добавляем -d</span></div>
+          <div class="rule-cell" style="--c:var(--red)"><b>y → ied</b>study → stud<b>ied</b>, try → tr<b>ied</b><span class="ru">согласная + y → ied</span></div>
+          <div class="rule-cell" style="--c:var(--berry)"><b>double!</b>stop → stop<b>ped</b>, plan → plan<b>ned</b><span class="ru">краткий гласный + согласная → удваиваем</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="n" style="--c:var(--amber)">A</span>Sort the verbs by the sound of -ed</h3>
+        <p class="instr">Click a verb, then click its box. <span class="ru">Нажми на глагол, потом на нужную колонку.</span></p>
+        <div class="tip" style="margin:0 0 12px">🔊 /t/ after <b>k, p, s, sh, ch</b> · /d/ after vowels &amp; voiced sounds · /ɪd/ after <b>t, d</b>. <span class="ru">После глухих → /t/, после звонких и гласных → /d/, после t/d → /ɪd/.</span></div>
+        <div id="sortPool"></div>
+        <div class="sort-buckets">
+          <div class="bucket bucket-t" data-b="t"><h4>/t/</h4><span class="ru">worked, watched…</span><div class="bucket-chips"></div></div>
+          <div class="bucket bucket-d" data-b="d"><h4>/d/</h4><span class="ru">played, lived…</span><div class="bucket-chips"></div></div>
+          <div class="bucket bucket-id" data-b="id"><h4>/ɪd/</h4><span class="ru">wanted, needed…</span><div class="bucket-chips"></div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-green btn-sm" id="sortCheckBtn">✓ Check</button>
+          <button class="btn btn-sm" id="sortResetBtn">↺ Reset</button>
+          <button class="btn btn-sm" id="sortRevealBtn">👁 Show answers</button>
+        </div>
+        <p class="msg" id="sortMsg"></p>
+      </div>
+      <div class="card">
+        <h3><span class="n" style="--c:var(--amber)">B</span>Choose the correct spelling</h3>
+        <div id="spellWrap"></div>
+        <p class="msg" id="spellMsg"></p>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 2 : PRESENTATION ============ -->
+    <section class="stage" data-stage="2" style="--c:var(--blue)">
+      <div class="stage-head">
+        <span class="kicker">Stage 2 · 15 min · new material<span class="done-chip" id="done-2" hidden>✓ done</span></span>
+        <h2>Meet the irregular verbs</h2>
+        <p class="stage-sub ru">Знакомимся: 12 неправильных глаголов</p>
+        <p class="stage-goal">🎯 Learn 12 new past forms. <b>No -ed here!</b> <span class="ru">У неправильных глаголов особая форма — её нужно запомнить.</span></p>
+      </div>
+      <div class="card">
+        <div class="flash-layout">
+          <div>
+            <div class="flash-meta"><span id="fcCount">Verb 1 / 12</span><span id="fcLearnedCount">0 / 12 learned ✓</span></div>
+            <div class="flash-scene">
+              <div class="flashcard" id="fcCard" title="Click to flip">
+                <div class="fc-face fc-front">
+                  <span class="fc-known" id="fcKnownBadge" hidden>✓ learned</span>
+                  <button class="fc-say" id="fcSayBase" aria-label="Listen">🔊</button>
+                  <span class="fc-tag">base form · настоящее</span>
+                  <span class="fc-word" id="fcBase">go</span>
+                  <span class="ru" id="fcBaseRu">идти, ходить</span>
+                  <span class="fc-hint">tap the card to see the past form →</span>
+                </div>
+                <div class="fc-face fc-back">
+                  <button class="fc-say" id="fcSayPast" aria-label="Listen">🔊</button>
+                  <span class="fc-tag">past simple · прошедшее</span>
+                  <span class="fc-word" id="fcPast">went</span>
+                  <span class="fc-ipa" id="fcIpa">/went/</span>
+                  <span class="fc-ex" id="fcEx">I went to work yesterday.</span>
+                  <span class="ru" id="fcExRu" style="color:#B9B2CC">Вчера я ходил на работу.</span>
+                </div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="fcPrevBtn">←</button>
+              <button class="btn btn-blue btn-sm" id="fcFlipBtn">↻ Flip</button>
+              <button class="btn btn-sm" id="fcNextBtn">→</button>
+              <button class="btn btn-green btn-sm" id="fcKnowBtn">✓ I know it</button>
+            </div>
+          </div>
+          <div>
+            <h3><span class="n" style="--c:var(--blue)">🧠</span>Your verb deck</h3>
+            <p class="instr">Flip every card, listen 🔊, repeat out loud, then press <b>“I know it”</b>. <span class="ru">Переверни карточку, послушай, повтори вслух 2–3 раза и нажми «Я знаю».</span></p>
+            <div id="fcChips"></div>
+            <div class="tip">⚠️ Careful with pronunciation: <b>bought</b> = /bɔːt/, <b>said</b> = /sed/ (not “seid”!). <span class="ru">Обрати внимание на произношение этих двух слов.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 3 : MATCHING ============ -->
+    <section class="stage" data-stage="3" style="--c:var(--red)">
+      <div class="stage-head">
+        <span class="kicker">Stage 3 · 10 min · practice<span class="done-chip" id="done-3" hidden>✓ done</span></span>
+        <h2>Match the pairs</h2>
+        <p class="stage-sub ru">Найди пары: go → went</p>
+        <p class="stage-goal">🎯 Click a base verb, then its past form. Find all 6 pairs!</p>
+      </div>
+      <div class="card">
+        <div class="match-stats">
+          <span class="chip">👆 Moves: <b id="matchMoves">0</b></span>
+          <span class="chip">🧩 Pairs left: <b id="matchLeft">6</b></span>
+          <button class="btn btn-sm" id="matchRestartBtn" style="margin-left:auto">↺ Shuffle &amp; restart</button>
+        </div>
+        <div id="matchGrid"></div>
+        <p class="instr" style="margin-top:12px">Say each pair out loud when you match it: <i>“go — went!”</i> <span class="ru">Проговаривай каждую пару вслух.</span></p>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 4 : GAP FILL ============ -->
+    <section class="stage" data-stage="4" style="--c:var(--teal)">
+      <div class="stage-head">
+        <span class="kicker">Stage 4 · 10 min · practice<span class="done-chip" id="done-4" hidden>✓ done</span></span>
+        <h2>Fill the gaps</h2>
+        <p class="stage-sub ru">Вставь правильную форму глагола</p>
+        <p class="stage-goal">🎯 Type the past form of the verb in brackets. Regular <b>and</b> irregular — be careful!</p>
+      </div>
+      <div class="card">
+        <p class="instr">Write the Past Simple form. Press <b>Enter</b> or “Check all”. 👁 = show the answer. <span class="ru">Напиши форму прошедшего времени. Enter — проверить.</span></p>
+        <div id="gapWrap"></div>
+        <div class="btn-row">
+          <button class="btn btn-green" id="gapCheckBtn">✓ Check all</button>
+          <button class="btn btn-sm" id="gapClearBtn">↺ Clear</button>
+        </div>
+        <p class="msg" id="gapMsg"></p>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 5 : READING ============ -->
+    <section class="stage" data-stage="5" style="--c:var(--green)">
+      <div class="stage-head">
+        <span class="kicker">Stage 5 · 10 min · reading &amp; listening<span class="done-chip" id="done-5" hidden>✓ done</span></span>
+        <h2>Max's Saturday</h2>
+        <p class="stage-sub ru">Читаем и слушаем: суббота Макса</p>
+        <p class="stage-goal">🎯 Listen once, read once, then answer 3 questions.</p>
+      </div>
+      <div class="card">
+        <div class="btn-row" style="margin:0 0 14px">
+          <button class="btn btn-blue btn-sm" id="readPlayBtn">🔊 Listen</button>
+          <button class="btn btn-sm" id="readSlowBtn">🐢 Listen slowly</button>
+        </div>
+        <p class="read-text" id="readText">Yesterday was Saturday. Max <span class="v-irr">got up</span> at nine o'clock. He <span class="v-irr">had</span> breakfast and <span class="v-irr">drank</span> a big cup of coffee. Then he <span class="v-reg">walked</span> to the park with his dog. In the park, he <span class="v-irr">saw</span> his friend Olga. They <span class="v-reg">talked</span> for twenty minutes. After the park, Max <span class="v-irr">went</span> to the shop and <span class="v-irr">bought</span> bread and milk. In the evening, he <span class="v-reg">cooked</span> dinner and <span class="v-reg">watched</span> a film. He <span class="v-irr">went</span> to bed at eleven. It <span class="v-irr">was</span> a good day!</p>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--blue)"></span>regular (+ -ed)</span>
+          <span><span class="dot" style="background:var(--red)"></span>irregular</span>
+        </div>
+        <p class="ru read-ru">Вчера была суббота. Макс встал в девять. Он позавтракал и выпил большую чашку кофе. Потом он пешком пошёл в парк с собакой. В парке он увидел свою подругу Ольгу. Они проговорили двадцать минут. После парка Макс пошёл в магазин и купил хлеб и молоко. Вечером он приготовил ужин и посмотрел фильм. Он лёг спать в одиннадцать. Это был хороший день!</p>
+      </div>
+      <div class="card">
+        <h3><span class="n" style="--c:var(--green)">?</span>Comprehension check</h3>
+        <div id="readQsWrap"></div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 6 : BREAK ============ -->
+    <section class="stage" data-stage="6" style="--c:var(--teal)">
+      <div class="stage-head">
+        <span class="kicker">Stage 6 · 5 min · break<span class="done-chip" id="done-6" hidden>✓ done</span></span>
+        <h2>Break time ☕</h2>
+        <p class="stage-sub ru">Перерыв: 5 минут — отдохни по-настоящему</p>
+        <p class="stage-goal">🎯 Rest your eyes and shoulders — the second half is coming!</p>
+      </div>
+      <div class="card break-card">
+        <div class="break-time" id="breakTimeText">5:00</div>
+        <div class="breath-wrap" aria-hidden="true">
+          <div class="breath-circle"></div>
+          <div class="breath-label"><span>Breathe in…</span><span>Breathe out…</span></div>
+        </div>
+        <div class="btn-row" style="justify-content:center">
+          <button class="btn btn-red" id="breakStartBtn">▶ Start 5-minute break</button>
+          <button class="btn btn-sm" id="breakSkipBtn">Skip break →</button>
+        </div>
+        <div class="break-tips">
+          <div>💧 Drink some water<br><span class="ru">Выпей воды</span></div>
+          <div>🙆 Stand up and stretch<br><span class="ru">Встань и потянись</span></div>
+          <div>👀 Look far from the screen for 20 seconds<br><span class="ru">Посмотри вдаль 20 секунд</span></div>
+          <div>🔄 Roll your shoulders<br><span class="ru">Разомни плечи</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 7 : BUILDER ============ -->
+    <section class="stage" data-stage="7" style="--c:var(--berry)">
+      <div class="stage-head">
+        <span class="kicker">Stage 7 · 10 min · word order<span class="done-chip" id="done-7" hidden>✓ done</span></span>
+        <h2>Sentence builder</h2>
+        <p class="stage-sub ru">Собери предложения из слов</p>
+        <p class="stage-goal">🎯 Click the words in the correct order. Remember: <b>Who → did what → where → when</b>.</p>
+      </div>
+      <div class="card">
+        <div class="quiz-top"><span class="quiz-count" id="buildProg">Sentence 1 / 4</span><span class="chip" style="border-color:var(--berry);color:var(--berry)">🧱 builder</span></div>
+        <p class="build-ru" id="buildRuText">Вчера я ходил в парк.</p>
+        <p class="instr">Build this sentence in English. <span class="ru">Собери это предложение по-английски. Нажимай на слова по порядку.</span></p>
+        <div class="answer-zone" id="buildAnswer"></div>
+        <div id="buildBank"></div>
+        <div class="btn-row">
+          <button class="btn btn-green" id="buildCheckBtn">✓ Check</button>
+          <button class="btn btn-sm" id="buildClearBtn">⌫ Clear</button>
+          <button class="btn btn-sm" id="buildRevealBtn">👁 Show answer</button>
+        </div>
+        <p class="msg" id="buildMsg"></p>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 8 : SPEAKING ============ -->
+    <section class="stage" data-stage="8" style="--c:var(--red)">
+      <div class="stage-head">
+        <span class="kicker">Stage 8 · 10 min · speaking<span class="done-chip" id="done-8" hidden>✓ done</span></span>
+        <h2>Your turn: talk about yesterday</h2>
+        <p class="stage-sub ru">Говорим: расскажи о своём вчерашнем дне</p>
+        <p class="stage-goal">🎯 Answer all 4 questions <b>out loud</b> — about your real life. Then tick “I said it”.</p>
+      </div>
+      <div class="card">
+        <p class="instr">Listen to the model 🔊, then say <b>your own</b> answer. Full sentences, please! <span class="ru">Послушай образец и скажи свой ответ вслух — полными предложениями. «did» в вопросе — помощник для Past Simple.</span></p>
+        <div class="speak-grid" id="speakWrap"></div>
+        <div class="phrase-bank">
+          <span class="chip">Yesterday I …</span><span class="chip">Last week I …</span><span class="chip">In the morning …</span>
+          <span class="chip">Then I …</span><span class="chip">After that …</span><span class="chip">It was great!</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="n" style="--c:var(--red)">⏱</span>Fluency challenge</h3>
+        <div class="challenge">
+          <div class="ring-wrap">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <circle cx="66" cy="66" r="54" fill="none" stroke="#E3D9C4" stroke-width="10"/>
+              <circle id="chalRingFg" cx="66" cy="66" r="54" fill="none" stroke="#E8432E" stroke-width="10" stroke-linecap="round" stroke-dasharray="339.292" stroke-dashoffset="0" transform="rotate(-90 66 66)"/>
+            </svg>
+            <div class="ring-num" id="chalNum">60</div>
+          </div>
+          <div style="flex:1;min-width:220px">
+            <p class="instr" style="margin-bottom:10px">Talk about your yesterday for <b>60 seconds</b> without stopping. Use 5+ past verbs! <span class="ru">Говори о вчерашнем дне 60 секунд без паузы. Используй минимум 5 глаголов в прошедшем времени.</span></p>
+            <button class="btn btn-red" id="chalBtn">▶ Start 60-second challenge</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STAGE 9 : QUIZ ============ -->
+    <section class="stage" data-stage="9" style="--c:var(--blue)">
+      <div class="stage-head">
+        <span class="kicker">Stage 9 · 10 min · final test<span class="done-chip" id="done-9" hidden>✓ done</span></span>
+        <h2>Final quiz 🏁</h2>
+        <p class="stage-sub ru">Финальный тест: 8 вопросов по всему уроку</p>
+        <p class="stage-goal">🎯 Show what you remember. 8 / 8 = gold certificate!</p>
+      </div>
+      <div class="card" id="quizBox"></div>
+    </section>
+
+    <div class="stage-nav">
+      <button class="btn" id="prevBtn">← Back</button>
+      <div id="navInfo">Lesson overview · 90 min</div>
+      <button class="btn btn-red" id="nextBtn">Start →</button>
+    </div>
+  </main>
+</div>
+
+<!-- ============ CERTIFICATE / HOMEWORK MODAL ============ -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Certificate and homework">
+  <div class="scrim" id="modalScrim"></div>
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <span class="kicker" style="--c:var(--green)">Course complete</span>
+    <h2 style="font:800 1.5rem 'Unbounded';margin:8px 0 4px">Well done! 🎉 <span class="ru">Урок пройден!</span></h2>
+    <div class="modal-stats">
+      <span class="chip">⏱ Time used: <b id="statTime">0:00</b></span>
+      <span class="chip">⚡ XP: <b id="statXp">0</b></span>
+      <span class="chip">✅ Stages: <b id="statStages">0/9</b></span>
+    </div>
+    <div class="cert">
+      <div class="cert-stamp">A1<br>PASSED</div>
+      <div class="cert-k">ENGLISH LAB · LESSON 12</div>
+      <div class="cert-title">CERTIFICATE</div>
+      <div class="cert-line">of completion</div>
+      <div class="cert-name" id="certPvName">Student</div>
+      <div class="cert-name-bar"></div>
+      <div class="cert-line">has completed the 90-minute online class</div>
+      <div class="cert-course">Past Simple II — Irregular Verbs</div>
+      <div class="cert-meta" id="certPvMeta">Quiz score: 0/8 · XP: 0</div>
+      <div class="cert-meta" id="certPvDate">—</div>
+    </div>
+    <div class="field">
+      <label for="certNameInput">Your name on the certificate <span class="ru">· имя для сертификата</span></label>
+      <input type="text" id="certNameInput" maxlength="40" placeholder="e.g. Alexander Petrov" autocomplete="name">
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-red" id="dlCertBtn">⬇ Download certificate (PNG)</button>
+      <button class="btn btn-sm" id="dlVocabBtn">📄 Vocabulary list (.txt)</button>
+    </div>
+    <hr class="hr">
+    <h3 style="font:800 1.05rem 'Unbounded';margin-bottom:8px">🏠 Homework <span class="ru">· домашнее задание</span></h3>
+    <p class="instr">Write <b>5 sentences</b> about your last weekend. Use: <i>went, had, bought, watched, played</i> (or any verbs from today). <span class="ru">Напиши 5 предложений о своих выходных, используя глаголы урока.</span></p>
+    <div class="field">
+      <textarea id="hwText" placeholder="Last weekend I went to…"></textarea>
+    </div>
+    <div class="btn-row">
+      <span class="chip">✍️ <b id="hwCount">0</b> words · aim ~30</span>
+      <button class="btn btn-green btn-sm" id="hwSaveBtn">💾 Save</button>
+      <button class="btn btn-sm" id="dlHwBtn">⬇ Download homework (.txt)</button>
+    </div>
+    <hr class="hr">
+    <button class="danger-link" id="resetAllBtn">↺ Reset the whole lesson (progress, XP, homework)</button>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $id = (x) => document.getElementById(x);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const fmtTime = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+const shuffleArr = (a) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; };
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clampN = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+/* ================= data ================= */
+const STAGES = [
+  { t: "Overview", ru: "План урока", min: 0, c: "#221C35" },
+  { t: "Warm-up revision", ru: "Повторяем: -ed", min: 10, c: "#F5A31B" },
+  { t: "New verbs", ru: "12 неправильных глаголов", min: 15, c: "#2B4BD8" },
+  { t: "Match the pairs", ru: "Найди пары", min: 10, c: "#E8432E" },
+  { t: "Fill the gaps", ru: "Вставь глаголы", min: 10, c: "#0E8F9C" },
+  { t: "Reading & listening", ru: "Суббота Макса", min: 10, c: "#1F9D55" },
+  { t: "Break", ru: "Перерыв", min: 5, c: "#6B6380" },
+  { t: "Sentence builder", ru: "Собери предложения", min: 10, c: "#C2338F" },
+  { t: "Speaking", ru: "Говорим о вчера", min: 10, c: "#E8432E" },
+  { t: "Final quiz", ru: "Тест и сертификат", min: 10, c: "#2B4BD8" }
+];
+const VERBS = [
+  { b: "go", p: "went", ipa: "/went/", ru: "идти, ходить", ex: "I went to work yesterday.", exRu: "Вчера я ходил на работу." },
+  { b: "have", p: "had", ipa: "/hæd/", ru: "иметь; have breakfast — завтракать", ex: "We had breakfast at eight.", exRu: "Мы позавтракали в восемь." },
+  { b: "do", p: "did", ipa: "/dɪd/", ru: "делать", ex: "She did her homework.", exRu: "Она сделала домашнюю работу." },
+  { b: "see", p: "saw", ipa: "/sɔː/", ru: "видеть", ex: "I saw a good film.", exRu: "Я посмотрел хороший фильм." },
+  { b: "eat", p: "ate", ipa: "/eɪt/", ru: "есть, кушать", ex: "He ate pizza for dinner.", exRu: "Он ел пиццу на ужин." },
+  { b: "drink", p: "drank", ipa: "/dræŋk/", ru: "пить", ex: "I drank two cups of tea.", exRu: "Я выпил две чашки чая." },
+  { b: "buy", p: "bought", ipa: "/bɔːt/", ru: "покупать", ex: "They bought a new car.", exRu: "Они купили новую машину." },
+  { b: "make", p: "made", ipa: "/meɪd/", ru: "делать; готовить", ex: "Mum made a big cake.", exRu: "Мама приготовила большой торт." },
+  { b: "get", p: "got", ipa: "/ɡɒt/", ru: "получать; get up — вставать", ex: "I got up at seven.", exRu: "Я встал в семь." },
+  { b: "take", p: "took", ipa: "/tʊk/", ru: "брать; take the bus — ехать на автобусе", ex: "He took the bus to work.", exRu: "Он поехал на работу на автобусе." },
+  { b: "come", p: "came", ipa: "/keɪm/", ru: "приходить, приезжать", ex: "Olga came at six.", exRu: "Ольга пришла в шесть." },
+  { b: "say", p: "said", ipa: "/sed/", ru: "сказать", ex: "She said hello.", exRu: "Она сказала «привет»." }
+];
+const SORT_ITEMS = [
+  { w: "worked", b: "t" }, { w: "watched", b: "t" }, { w: "cooked", b: "t" },
+  { w: "played", b: "d" }, { w: "lived", b: "d" }, { w: "cleaned", b: "d" },
+  { w: "wanted", b: "id" }, { w: "visited", b: "id" }, { w: "needed", b: "id" }
+];
+const SPELL_ITEMS = [
+  { q: "study →", opts: ["studyed", "studied", "studed"], a: 1, ru: "согласная + y → ied" },
+  { q: "stop →", opts: ["stoped", "stopped", "stoppped"], a: 1, ru: "удваиваем согласную" },
+  { q: "live →", opts: ["liveed", "livd", "lived"], a: 2, ru: "уже есть -e → только -d" }
+];
+const MATCH_PAIRS = [["go", "went"], ["see", "saw"], ["eat", "ate"], ["buy", "bought"], ["make", "made"], ["have", "had"]];
+const GAPS = [
+  { pre: "Yesterday I", post: "to work.", v: "walk", a: "walked", ru: "Вчера я ходил на работу пешком." },
+  { pre: "She", post: "to the cinema on Friday.", v: "go", a: "went", ru: "В пятницу она ходила в кино." },
+  { pre: "We", post: "dinner at seven o'clock.", v: "have", a: "had", ru: "Мы поужинали в семь часов." },
+  { pre: "He", post: "a new phone last week.", v: "buy", a: "bought", ru: "На прошлой неделе он купил новый телефон." },
+  { pre: "They", post: "a football match yesterday.", v: "watch", a: "watched", ru: "Вчера они смотрели футбольный матч." },
+  { pre: "I", post: "sushi for lunch.", v: "eat", a: "ate", ru: "Я ел суши на обед." },
+  { pre: "Anna", post: "English last night.", v: "study", a: "studied", ru: "Анна занималась английским вчера вечером." },
+  { pre: "You", post: "a great cake!", v: "make", a: "made", ru: "Ты приготовил отличный торт!" }
+];
+const READ_TEXT = "Yesterday was Saturday. Max got up at nine o'clock. He had breakfast and drank a big cup of coffee. Then he walked to the park with his dog. In the park, he saw his friend Olga. They talked for twenty minutes. After the park, Max went to the shop and bought bread and milk. In the evening, he cooked dinner and watched a film. He went to bed at eleven. It was a good day!";
+const READ_QS = [
+  { q: "What time did Max get up?", ru: "Во сколько встал Макс?", opts: ["At seven", "At nine", "At eleven"], a: 1 },
+  { q: "Who did Max see in the park?", ru: "Кого Макс встретил в парке?", opts: ["His mother", "His boss", "His friend Olga"], a: 2 },
+  { q: "What did Max buy in the shop?", ru: "Что Макс купил в магазине?", opts: ["Bread and milk", "A new phone", "Coffee and cake"], a: 0 }
+];
+const BUILD_ITEMS = [
+  { ru: "Вчера я ходил в парк.", words: ["Yesterday", "I", "went", "to", "the", "park."] },
+  { ru: "Она купила новый телефон.", words: ["She", "bought", "a", "new", "phone."] },
+  { ru: "Мы поужинали в семь часов.", words: ["We", "had", "dinner", "at", "seven", "o'clock."] },
+  { ru: "В воскресенье они посмотрели фильм.", words: ["They", "watched", "a", "film", "on", "Sunday."] }
+];
+const SPEAK_ITEMS = [
+  { q: "What did you have for breakfast?", ru: "Что ты ел на завтрак?", m: "I had porridge and a cup of coffee for breakfast." },
+  { q: "Where did you go yesterday?", ru: "Куда ты ходил вчера?", m: "Yesterday I went to the office, and then I went to the gym." },
+  { q: "What did you buy last week?", ru: "Что ты купил на прошлой неделе?", m: "Last week I bought new shoes and an English book." },
+  { q: "What did you do in the evening?", ru: "Что ты делал вечером?", m: "In the evening I cooked dinner and watched a series." }
+];
+const QUIZ_ITEMS = [
+  { q: "What is the past form of “go”?", opts: ["goed", "went", "gone"], a: 1, why: "go → went — неправильный глагол, форма меняется полностью." },
+  { q: "Yesterday I ___ TV.", opts: ["watch", "watched", "watches"], a: 1, why: "Правильный глагол: watch + -ed = watched." },
+  { q: "What is the past form of “buy”?", opts: ["buyed", "brought", "bought"], a: 2, why: "buy → bought. «brought» — это от bring, не перепутай!" },
+  { q: "She ___ English last night.", opts: ["studyed", "studied", "studed"], a: 1, why: "Согласная + y → ied: study → studied." },
+  { q: "The word “wanted” ends with the sound…", opts: ["/t/", "/d/", "/ɪd/"], a: 2, why: "После t и d окончание -ed читается как /ɪd/." },
+  { q: "We ___ dinner at eight o'clock.", opts: ["had", "haved", "has"], a: 0, why: "have → had." },
+  { q: "What is the past form of “eat”?", opts: ["eated", "ate", "eaten"], a: 1, why: "eat → ate. «eaten» — третья форма, она нам пока не нужна." },
+  { q: "He ___ his friend in the park.", opts: ["seed", "see", "saw"], a: 2, why: "see → saw." }
+];
+const TOTAL_SEC = 90 * 60;
+const PLAY_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="currentColor"/></svg>';
+const PAUSE_SVG = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z" fill="currentColor"/></svg>';
+
+/* ================= state ================= */
+const SAVE_KEY = "englishLabLesson12v1";
+let state = { xp: 0, sound: true, ru: true, remaining: TOTAL_SEC, running: false, stage: 0, done: {}, learned: [], hw: "", name: "", quizBest: 0 };
+try {
+  const raw = localStorage.getItem(SAVE_KEY);
+  if (raw) { const saved = JSON.parse(raw); state = Object.assign(state, saved); state.running = false; }
+} catch (e) { /* fresh start */ }
+function saveState() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) { /* private mode */ } }
+const awarded = new Set();
+const stageElapsed = {};
+
+/* ================= audio ================= */
+let actx = null, masterGain = null;
+function initAudio() {
+  if (actx) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    actx = new AC();
+    masterGain = actx.createGain(); masterGain.gain.value = 0.4; masterGain.connect(actx.destination);
+  } catch (e) { actx = null; }
+}
+function tone(freq, dur, type, gain, at) {
+  if (!state.sound || !actx) return;
+  if (actx.state === "suspended") actx.resume();
+  const osc = actx.createOscillator(), vol = actx.createGain();
+  osc.type = type; osc.frequency.value = freq;
+  const t0 = actx.currentTime + at;
+  vol.gain.setValueAtTime(0.0001, t0);
+  vol.gain.exponentialRampToValueAtTime(gain, t0 + 0.015);
+  vol.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  osc.connect(vol); vol.connect(masterGain);
+  osc.start(t0); osc.stop(t0 + dur + 0.05);
+}
+const sCorrect = () => { tone(659, 0.12, "sine", 0.5, 0); tone(880, 0.16, "sine", 0.5, 0.09); };
+const sWrong = () => { tone(175, 0.2, "triangle", 0.4, 0); tone(122, 0.22, "triangle", 0.3, 0.06); };
+const sClick = () => tone(950, 0.045, "square", 0.1, 0);
+const sFanfare = () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i === 3 ? 0.4 : 0.15, "sine", 0.45, i * 0.1)); };
+
+/* ================= speech ================= */
+let voiceCache = null;
+function pickVoice() {
+  if (!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voiceCache = vs.find(v => v.lang === "en-GB") || vs.find(v => v.lang && v.lang.indexOf("en") === 0) || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate) {
+  if (!("speechSynthesis" in window)) { toast("Audio is not supported in this browser 😔", "warn"); return; }
+  if (!state.sound) { toast("Sound is off — press 🔊 in the top bar to listen.", "info"); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB"; if (voiceCache) u.voice = voiceCache;
+  u.rate = rate || 0.9; u.pitch = 1;
+  speechSynthesis.speak(u);
+}
+
+/* ================= toasts ================= */
+function toast(msg, type, action) {
+  const box = $id("toasts");
+  const el = document.createElement("div");
+  el.className = "toast " + (type || "success");
+  const sp = document.createElement("span"); sp.textContent = msg; el.appendChild(sp);
+  let gone = false;
+  const dismiss = () => { if (gone) return; gone = true; el.classList.add("out"); setTimeout(() => el.remove(), 300); };
+  if (action) {
+    const b = document.createElement("button");
+    b.className = "btn btn-sm"; b.textContent = action.label;
+    b.addEventListener("click", () => { action.fn(); dismiss(); });
+    el.appendChild(b);
+  }
+  box.appendChild(el);
+  while (box.children.length > 3) box.firstChild.remove();
+  setTimeout(dismiss, action ? 6500 : 4200);
+}
+
+/* ================= confetti ================= */
+const fxCanvas = $id("fxCanvas"), fxCtx = fxCanvas.getContext("2d");
+let fxParts = [], fxOn = false;
+const FX_COLORS = ["#E8432E", "#2B4BD8", "#F5A31B", "#1F9D55", "#C2338F", "#0E8F9C"];
+function fxResize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fxCanvas.width = window.innerWidth * dpr; fxCanvas.height = window.innerHeight * dpr;
+  fxCanvas.style.width = window.innerWidth + "px"; fxCanvas.style.height = window.innerHeight + "px";
+  fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function burstConfetti(x, y, n) {
+  if (reduceMotion) return;
+  for (let i = 0; i < n; i++) {
+    fxParts.push({
+      x: x, y: y, vx: (Math.random() - 0.5) * 10, vy: -Math.random() * 9 - 3, g: 0.3,
+      size: 4 + Math.random() * 6, rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+      life: 70 + Math.random() * 45, color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)],
+      round: Math.random() < 0.4
+    });
+  }
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop() {
+  fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+  fxParts.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += p.g; p.rot += p.vr; p.life--;
+    fxCtx.save(); fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+    fxCtx.globalAlpha = clampN(p.life / 40, 0, 1); fxCtx.fillStyle = p.color;
+    if (p.round) { fxCtx.beginPath(); fxCtx.arc(0, 0, p.size / 2, 0, 6.284); fxCtx.fill(); }
+    else fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
+    fxCtx.restore();
+  });
+  fxParts = fxParts.filter(p => p.life > 0 && p.y < window.innerHeight + 40);
+  if (fxParts.length) requestAnimationFrame(fxLoop);
+  else { fxOn = false; fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+}
+const bigConfetti = () => { burstConfetti(window.innerWidth * 0.3, window.innerHeight * 0.3, 70); burstConfetti(window.innerWidth * 0.7, window.innerHeight * 0.25, 70); };
+
+/* ================= XP / completion ================= */
+function updateXp() {
+  $id("xpVal").textContent = state.xp;
+  const pill = $id("xpPill");
+  pill.classList.remove("pop"); void pill.offsetWidth; pill.classList.add("pop");
+}
+function award(id, amount) {
+  if (awarded.has(id)) return;
+  awarded.add(id); state.xp += amount; updateXp(); saveState();
+}
+function updateProgress() {
+  let n = 0; for (let i = 1; i <= 9; i++) if (state.done[i]) n++;
+  $id("progressFill").style.width = (n / 9 * 100) + "%";
+  $id("progressFill").parentElement.title = n + " of 9 stages complete";
+}
+function completeStage(n) {
+  if (state.done[n]) return;
+  state.done[n] = true; state.xp += 25; updateXp();
+  const chip = $id("done-" + n); if (chip) chip.hidden = false;
+  const railBtn = $id("stageRail").querySelector('[data-go="' + n + '"]');
+  if (railBtn) railBtn.classList.add("done");
+  updateProgress(); sCorrect();
+  burstConfetti(window.innerWidth / 2, window.innerHeight * 0.3, 36);
+  if (n === 9) $id("certBtn").hidden = false;
+  let all = true; for (let i = 1; i <= 9; i++) if (!state.done[i]) all = false;
+  if (all) {
+    sFanfare(); bigConfetti();
+    toast("🏆 Lesson complete! All 9 stages done. Amazing work!", "success", { label: "🎓 Certificate", fn: openModal });
+  } else if (n < 9) {
+    toast("Stage " + n + " complete! +25 XP ⚡", "success", { label: "Next →", fn: () => goToStage(n + 1) });
+  }
+  updateNav(); saveState();
+}
+
+/* ================= navigation ================= */
+function buildRail() {
+  const rail = $id("stageRail"); rail.innerHTML = "";
+  STAGES.forEach((s, i) => {
+    const b = document.createElement("button");
+    b.className = "rail-item"; b.dataset.go = i; b.style.setProperty("--c", s.c);
+    b.innerHTML = '<span class="rail-num">' + (i === 0 ? "▶" : i) + '</span><span class="rail-label">' + s.t +
+      '<span class="rail-min">' + (i === 0 ? "start here" : s.min + " min · " + s.ru) + '</span></span><span class="rail-check">✓</span>';
+    b.addEventListener("click", () => { sClick(); goToStage(i); });
+    rail.appendChild(b);
+  });
+}
+function buildPlan() {
+  const box = $id("planList"); box.innerHTML = "";
+  for (let i = 1; i <= 9; i++) {
+    const s = STAGES[i];
+    const row = document.createElement("div");
+    row.className = "plan-row"; row.style.setProperty("--c", s.c);
+    row.innerHTML = '<span class="plan-num">' + i + '</span><span class="plan-t">' + s.t +
+      '<span class="ru">' + s.ru + '</span></span><span class="plan-min">' + s.min + " min</span>";
+    box.appendChild(row);
+  }
+}
+function updateNav() {
+  const n = state.stage;
+  $id("prevBtn").disabled = n === 0;
+  const next = $id("nextBtn");
+  if (n === 0) next.textContent = "Start →";
+  else if (n < 9) next.textContent = "Next stage →";
+  else next.textContent = state.done[9] ? "🎓 Certificate" : "Finish the quiz ✓";
+  updateNavInfo();
+}
+function updateNavInfo() {
+  const n = state.stage, el = $id("navInfo");
+  if (n === 0) { el.textContent = "Lesson overview · 9 stages · 90 min"; el.classList.remove("over"); return; }
+  const spent = stageElapsed[n] || 0, aim = STAGES[n].min * 60;
+  el.textContent = "Stage " + n + " / 9 · " + fmtTime(spent) + " here · aim " + STAGES[n].min + " min";
+  el.classList.toggle("over", spent > aim);
+}
+function goToStage(n, instant) {
+  n = clampN(n, 0, 9);
+  state.stage = n;
+  $$(".stage").forEach(s => s.classList.toggle("active", Number(s.dataset.stage) === n));
+  $$("#stageRail .rail-item").forEach(b => b.classList.toggle("active", Number(b.dataset.go) === n));
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  updateNav();
+  if (!instant) window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  saveState();
+}
+
+/* ================= timer ================= */
+let tickCount = 0;
+function updateTimerUI() {
+  $id("timerText").textContent = fmtTime(state.remaining);
+  $id("timerToggle").innerHTML = state.running ? PAUSE_SVG : PLAY_SVG;
+  const pill = $id("timerPill");
+  pill.classList.toggle("warn", state.remaining <= 600 && state.remaining > 120);
+  pill.classList.toggle("danger", state.remaining <= 120);
+}
+function setRunning(on) {
+  if (on && state.remaining <= 0) { state.remaining = TOTAL_SEC; toast("Timer restarted: 90:00 ⏱", "info"); }
+  state.running = on; updateTimerUI(); saveState();
+}
+$id("timerToggle").addEventListener("click", () => { initAudio(); sClick(); setRunning(!state.running); });
+$id("timerReset").addEventListener("click", () => {
+  if (!confirm("Reset the lesson timer to 90:00?")) return;
+  state.remaining = TOTAL_SEC; state.running = false; updateTimerUI(); saveState();
+});
+
+/* break + challenge state */
+let breakRem = 300, breakOn = false;
+let chalRem = 60, chalOn = false;
+const CHAL_C = 339.292;
+function finishBreak(skipped) {
+  breakOn = false; breakRem = 0;
+  $id("breakTimeText").textContent = "0:00";
+  const b = $id("breakStartBtn"); b.disabled = true; b.textContent = "Finished ✓";
+  $id("breakSkipBtn").disabled = true;
+  if (!skipped) { sFanfare(); toast("Break is over — back to English! 💪", "info"); }
+  completeStage(6);
+}
+$id("breakStartBtn").addEventListener("click", () => {
+  initAudio(); sClick();
+  if (state.done[6]) return;
+  breakOn = !breakOn;
+  $id("breakStartBtn").textContent = breakOn ? "❚❚ Pause break" : "▶ Resume break";
+});
+$id("breakSkipBtn").addEventListener("click", () => { finishBreak(true); });
+function updateChalUI() {
+  $id("chalNum").textContent = chalRem;
+  $id("chalRingFg").style.strokeDashoffset = String(CHAL_C * (1 - chalRem / 60));
+}
+$id("chalBtn").addEventListener("click", () => {
+  initAudio(); sClick();
+  if (chalOn) { chalOn = false; chalRem = 60; updateChalUI(); $id("chalBtn").textContent = "▶ Start 60-second challenge"; }
+  else { chalOn = true; chalRem = 60; updateChalUI(); $id("chalBtn").textContent = "■ Stop"; }
+});
+
+setInterval(() => {
+  tickCount++;
+  if (state.running && state.remaining > 0) {
+    state.remaining--;
+    if (state.stage >= 1) stageElapsed[state.stage] = (stageElapsed[state.stage] || 0) + 1;
+    if (state.remaining === 0) {
+      state.running = false; sFanfare();
+      toast("⏰ 90 minutes are up! Finish the quiz and claim your certificate.", "warn",
+        state.done[9] ? { label: "🎓 Open", fn: openModal } : { label: "Go to quiz", fn: () => goToStage(9) });
+    }
+    updateTimerUI();
+    if (tickCount % 15 === 0) saveState();
+  }
+  if (breakOn && breakRem > 0) {
+    breakRem--; $id("breakTimeText").textContent = fmtTime(breakRem);
+    if (breakRem === 0) finishBreak(false);
+  }
+  if (chalOn && chalRem > 0) {
+    chalRem--; updateChalUI();
+    if (chalRem === 0) {
+      chalOn = false; sFanfare();
+      $id("chalBtn").textContent = "↺ Again!";
+      toast("⏱ 60 seconds done! Great speaking — keep it up every day!", "success");
+      burstConfetti(window.innerWidth / 2, window.innerHeight * 0.4, 40);
+    }
+  }
+  updateNavInfo();
+}, 1000);
+
+/* ================= header controls ================= */
+$id("soundBtn").addEventListener("click", () => {
+  initAudio();
+  state.sound = !state.sound;
+  const b = $id("soundBtn");
+  b.classList.toggle("off", !state.sound);
+  b.setAttribute("aria-pressed", String(state.sound));
+  b.innerHTML = (state.sound ? "🔊" : "🔇") + '<span class="lbl">Sound</span>';
+  if (!state.sound && "speechSynthesis" in window) speechSynthesis.cancel();
+  if (state.sound) sClick();
+  saveState();
+});
+$id("ruBtn").addEventListener("click", () => {
+  sClick();
+  state.ru = !state.ru;
+  document.body.classList.toggle("no-ru", !state.ru);
+  $id("ruBtn").classList.toggle("on", state.ru);
+  $id("ruBtn").setAttribute("aria-pressed", String(state.ru));
+  saveState();
+});
+$id("certBtn").addEventListener("click", openModal);
+$id("startBtn").addEventListener("click", () => {
+  initAudio(); sFanfare();
+  goToStage(1);
+  if (!state.running) setRunning(true);
+  toast("Timer started — 90 minutes. Let's go! 🚀", "info");
+});
+$id("prevBtn").addEventListener("click", () => { sClick(); goToStage(state.stage - 1); });
+$id("nextBtn").addEventListener("click", () => {
+  sClick();
+  if (state.stage < 9) goToStage(state.stage + 1);
+  else if (state.done[9]) openModal();
+  else toast("Answer all 8 quiz questions to unlock your certificate 🎓", "warn");
+});
+$id("resetLink").addEventListener("click", resetAll);
+
+/* ================= STAGE 1 : sort + spelling ================= */
+let sortSelected = null, sortDone = false, spellCorrectN = 0, spellDone = false;
+function maybeComplete1() { if (sortDone && spellDone) completeStage(1); }
+function initSort() {
+  const pool = $id("sortPool");
+  pool.innerHTML = "";
+  shuffleArr(SORT_ITEMS).forEach(it => {
+    const c = document.createElement("button");
+    c.className = "schip"; c.textContent = it.w; c.dataset.w = it.w; c.dataset.b = it.b;
+    c.addEventListener("click", () => {
+      sClick();
+      if (c.parentElement !== pool) { pool.appendChild(c); c.classList.remove("ok", "bad", "sel"); sortSelected = null; armBuckets(false); return; }
+      if (sortSelected === c) { c.classList.remove("sel"); sortSelected = null; armBuckets(false); }
+      else { if (sortSelected) sortSelected.classList.remove("sel"); sortSelected = c; c.classList.add("sel"); armBuckets(true); }
+    });
+    pool.appendChild(c);
+  });
+  $$(".bucket").forEach(bk => {
+    bk.addEventListener("click", (ev) => {
+      if (ev.target.closest(".schip")) return;
+      if (!sortSelected) return;
+      sClick();
+      bk.querySelector(".bucket-chips").appendChild(sortSelected);
+      sortSelected.classList.remove("sel", "ok", "bad");
+      sortSelected = null; armBuckets(false);
+    });
+  });
+}
+function armBuckets(on) { $$(".bucket").forEach(b => b.classList.toggle("armed", on)); }
+$id("sortCheckBtn").addEventListener("click", () => {
+  initAudio();
+  const chips = $$(".schip"); let ok = 0, placed = 0;
+  chips.forEach(c => {
+    const bk = c.closest(".bucket");
+    c.classList.remove("ok", "bad");
+    if (!bk) return;
+    placed++;
+    if (bk.dataset.b === c.dataset.b) { c.classList.add("ok"); ok++; }
+    else c.classList.add("bad");
+  });
+  const msg = $id("sortMsg");
+  if (placed < 9) { msg.textContent = "Place all 9 verbs into the boxes first. Распредели все глаголы."; msg.className = "msg bad"; sWrong(); return; }
+  if (ok === 9) {
+    msg.textContent = "9 / 9 correct! Отлично! 🎉"; msg.className = "msg good";
+    if (!sortDone) { award("sort", 15); sCorrect(); }
+    sortDone = true; maybeComplete1();
+  } else { msg.textContent = ok + " / 9 — fix the red ones and check again. Исправь красные."; msg.className = "msg bad"; sWrong(); }
+});
+$id("sortResetBtn").addEventListener("click", () => {
+  sClick(); sortSelected = null; armBuckets(false);
+  const pool = $id("sortPool");
+  shuffleArr($$(".schip")).forEach(c => { c.classList.remove("ok", "bad", "sel"); pool.appendChild(c); });
+  $id("sortMsg").textContent = "";
+});
+$id("sortRevealBtn").addEventListener("click", () => {
+  sClick(); sortSelected = null; armBuckets(false);
+  $$(".schip").forEach(c => {
+    const bk = document.querySelector('.bucket[data-b="' + c.dataset.b + '"] .bucket-chips');
+    bk.appendChild(c); c.classList.remove("bad", "sel"); c.classList.add("ok");
+  });
+  sortDone = true;
+  const msg = $id("sortMsg"); msg.textContent = "Answers shown. Say each verb out loud! Проговори каждый глагол вслух."; msg.className = "msg";
+  maybeComplete1();
+});
+function initSpell() {
+  const wrap = $id("spellWrap"); wrap.innerHTML = "";
+  let answeredN = 0;
+  SPELL_ITEMS.forEach((it, qi) => {
+    const row = document.createElement("div"); row.className = "spell-row";
+    const q = document.createElement("span"); q.className = "spell-q"; q.textContent = it.q; row.appendChild(q);
+    let locked = false;
+    it.opts.forEach((op, oi) => {
+      const b = document.createElement("button");
+      b.className = "spell-opt"; b.textContent = op;
+      b.addEventListener("click", () => {
+        if (locked) return; locked = true; initAudio(); answeredN++;
+        const kids = Array.from(row.querySelectorAll(".spell-opt"));
+        kids.forEach((k, ki) => { if (ki === it.a) k.classList.add("correct"); else if (ki === oi) k.classList.add("wrong"); else k.classList.add("dim"); });
+        if (oi === it.a) { sCorrect(); award("spell" + qi, 5); spellCorrectN++; } else sWrong();
+        const m = $id("spellMsg");
+        if (answeredN === SPELL_ITEMS.length) {
+          spellDone = true;
+          m.textContent = spellCorrectN === 3 ? "3 / 3! Spelling master ✍️" : spellCorrectN + " / 3 correct — remember the green answers! Запомни зелёные варианты.";
+          m.className = spellCorrectN === 3 ? "msg good" : "msg";
+          maybeComplete1();
+        } else { m.textContent = "Hint: " + it.ru; m.className = "msg"; }
+      });
+      row.appendChild(b);
+    });
+    const ru = document.createElement("span"); ru.className = "ru"; ru.textContent = it.ru; row.appendChild(ru);
+    wrap.appendChild(row);
+  });
+}
+
+/* ================= STAGE 2 : flashcards ================= */
+let fcIdx = 0;
+const learnedSet = new Set(state.learned);
+function renderFlash() {
+  const v = VERBS[fcIdx];
+  $id("fcCard").classList.remove("flipped");
+  $id("fcBase").textContent = v.b; $id("fcBaseRu").textContent = v.ru;
+  $id("fcPast").textContent = v.p; $id("fcIpa").textContent = v.ipa;
+  $id("fcEx").textContent = v.ex; $id("fcExRu").textContent = v.exRu;
+  $id("fcCount").textContent = "Verb " + (fcIdx + 1) + " / 12";
+  $id("fcLearnedCount").textContent = learnedSet.size + " / 12 learned ✓";
+  $id("fcKnownBadge").hidden = !learnedSet.has(v.b);
+  $id("fcKnowBtn").textContent = learnedSet.has(v.b) ? "✓ Known" : "✓ I know it";
+  const chips = $id("fcChips"); chips.innerHTML = "";
+  VERBS.forEach((vv, i) => {
+    const c = document.createElement("button");
+    c.className = "fchip" + (learnedSet.has(vv.b) ? " known" : "") + (i === fcIdx ? " cur" : "");
+    c.textContent = vv.b + " → " + (learnedSet.has(vv.b) ? vv.p : "?");
+    c.addEventListener("click", () => { sClick(); fcIdx = i; renderFlash(); });
+    chips.appendChild(c);
+  });
+}
+$id("fcCard").addEventListener("click", () => { sClick(); $id("fcCard").classList.toggle("flipped"); });
+$id("fcFlipBtn").addEventListener("click", () => { sClick(); $id("fcCard").classList.toggle("flipped"); });
+$id("fcPrevBtn").addEventListener("click", () => { sClick(); fcIdx = (fcIdx + 11) % 12; renderFlash(); });
+$id("fcNextBtn").addEventListener("click", () => { sClick(); fcIdx = (fcIdx + 1) % 12; renderFlash(); });
+$id("fcSayBase").addEventListener("click", (ev) => { ev.stopPropagation(); initAudio(); speak(VERBS[fcIdx].b, 0.85); });
+$id("fcSayPast").addEventListener("click", (ev) => { ev.stopPropagation(); initAudio(); const v = VERBS[fcIdx]; speak(v.p + ". " + v.ex, 0.85); });
+$id("fcKnowBtn").addEventListener("click", () => {
+  initAudio();
+  const v = VERBS[fcIdx];
+  if (!learnedSet.has(v.b)) {
+    learnedSet.add(v.b); state.learned = Array.from(learnedSet);
+    award("verb-" + v.b, 5); sCorrect();
+    if (learnedSet.size === 12) { completeStage(2); toast("All 12 verbs learned! Ты выучил все 12 глаголов! 🧠", "success"); }
+  } else sClick();
+  fcIdx = (fcIdx + 1) % 12; renderFlash(); saveState();
+});
+
+/* ================= STAGE 3 : matching ================= */
+let matchPick = null, matchLock = false, matchMovesN = 0, matchFound = 0;
+function initMatch() {
+  matchPick = null; matchLock = false; matchMovesN = 0; matchFound = 0;
+  $id("matchMoves").textContent = "0"; $id("matchLeft").textContent = "6";
+  const deck = [];
+  MATCH_PAIRS.forEach((pr, i) => { deck.push({ t: pr[0], k: i, f: "base" }); deck.push({ t: pr[1], k: i, f: "past" }); });
+  const grid = $id("matchGrid"); grid.innerHTML = "";
+  shuffleArr(deck).forEach(cd => {
+    const b = document.createElement("button");
+    b.className = "mcard " + cd.f; b.dataset.k = cd.k; b.dataset.f = cd.f; b.dataset.w = cd.t;
+    b.innerHTML = '<span class="tag">' + (cd.f === "base" ? "BASE" : "PAST") + "</span>" + cd.t;
+    b.addEventListener("click", () => onMatchClick(b));
+    grid.appendChild(b);
+  });
+}
+function onMatchClick(card) {
+  initAudio();
+  if (matchLock || card.classList.contains("matched") || card === matchPick) return;
+  sClick();
+  if (!matchPick) { matchPick = card; card.classList.add("sel"); return; }
+  matchMovesN++; $id("matchMoves").textContent = matchMovesN;
+  const first = matchPick; matchPick = null;
+  if (first.dataset.k === card.dataset.k && first.dataset.f !== card.dataset.f) {
+    first.classList.remove("sel"); first.classList.add("matched"); card.classList.add("matched");
+    matchFound++; $id("matchLeft").textContent = String(6 - matchFound);
+    award("pair-" + card.dataset.k, 10); sCorrect();
+    const r = card.getBoundingClientRect();
+    burstConfetti(r.left + r.width / 2, r.top + r.height / 2, 16);
+    speak(first.dataset.f === "base" ? first.dataset.w + ", " + card.dataset.w : card.dataset.w + ", " + first.dataset.w, 0.85);
+    if (matchFound === 6) { completeStage(3); sFanfare(); }
+  } else {
+    card.classList.add("bad"); first.classList.add("bad"); first.classList.remove("sel");
+    sWrong(); matchLock = true;
+    setTimeout(() => { card.classList.remove("bad"); first.classList.remove("bad"); matchLock = false; }, 650);
+  }
+}
+$id("matchRestartBtn").addEventListener("click", () => { sClick(); initMatch(); });
+
+/* ================= STAGE 4 : gaps ================= */
+const gapDone = {};
+function initGaps() {
+  const wrap = $id("gapWrap"); wrap.innerHTML = "";
+  GAPS.forEach((g, i) => {
+    const row = document.createElement("div"); row.className = "gap-row";
+    const sent = document.createElement("span"); sent.className = "gap-sentence";
+    sent.appendChild(document.createTextNode(g.pre + " "));
+    const inp = document.createElement("input");
+    inp.type = "text"; inp.className = "gap-input"; inp.dataset.i = i;
+    inp.autocomplete = "off"; inp.autocapitalize = "off"; inp.spellcheck = false;
+    inp.setAttribute("aria-label", "Past form of " + g.v);
+    inp.addEventListener("keydown", (ev) => { if (ev.key === "Enter") checkGaps(); });
+    sent.appendChild(inp);
+    const vb = document.createElement("span"); vb.className = "gap-verb"; vb.textContent = "(" + g.v + ")";
+    sent.appendChild(vb);
+    sent.appendChild(document.createTextNode(" " + g.post));
+    row.appendChild(sent);
+    const rev = document.createElement("button");
+    rev.className = "gap-reveal"; rev.textContent = "👁"; rev.title = "Show answer";
+    rev.addEventListener("click", () => {
+      sClick(); inp.value = g.a; inp.classList.remove("bad"); inp.classList.add("ok"); inp.disabled = true;
+      gapDone[i] = true; checkGapCompletion();
+    });
+    row.appendChild(rev);
+    const ru = document.createElement("span"); ru.className = "ru gap-ru"; ru.textContent = g.ru; row.appendChild(ru);
+    wrap.appendChild(row);
+  });
+}
+function checkGapCompletion() {
+  let n = 0; GAPS.forEach((g, i) => { if (gapDone[i]) n++; });
+  if (n === GAPS.length) completeStage(4);
+  return n;
+}
+function checkGaps() {
+  initAudio();
+  let ok = 0;
+  $$("#gapWrap .gap-input").forEach(inp => {
+    const i = Number(inp.dataset.i), g = GAPS[i];
+    const val = inp.value.trim().toLowerCase();
+    inp.classList.remove("ok", "bad");
+    if (val === g.a) {
+      inp.classList.add("ok");
+      if (!gapDone[i]) { gapDone[i] = true; award("gap-" + i, 10); }
+      ok++;
+    } else if (val !== "") { void inp.offsetWidth; inp.classList.add("bad"); }
+  });
+  const doneN = checkGapCompletion();
+  const msg = $id("gapMsg");
+  if (doneN === GAPS.length) { msg.textContent = "All 8 sentences complete! Все предложения готовы! 🎉"; msg.className = "msg good"; sCorrect(); }
+  else if (ok === GAPS.length) { msg.textContent = "8 / 8 correct!"; msg.className = "msg good"; sCorrect(); }
+  else { msg.textContent = ok + " / 8 correct so far — keep going! Проверь красные поля."; msg.className = ok ? "msg" : "msg bad"; if (ok < 8) sWrong(); }
+}
+$id("gapCheckBtn").addEventListener("click", checkGaps);
+$id("gapClearBtn").addEventListener("click", () => {
+  sClick();
+  $$("#gapWrap .gap-input").forEach(inp => { inp.value = ""; inp.disabled = false; inp.classList.remove("ok", "bad"); });
+  GAPS.forEach((g, i) => delete gapDone[i]);
+  $id("gapMsg").textContent = "";
+});
+
+/* ================= STAGE 5 : reading ================= */
+$id("readPlayBtn").addEventListener("click", () => { initAudio(); speak(READ_TEXT, 0.92); });
+$id("readSlowBtn").addEventListener("click", () => { initAudio(); speak(READ_TEXT, 0.62); });
+const readAnswered = {};
+function initReadQs() {
+  const wrap = $id("readQsWrap"); wrap.innerHTML = "";
+  READ_QS.forEach((q, qi) => {
+    const grp = document.createElement("div"); grp.className = "q-group";
+    const h = document.createElement("h4"); h.textContent = (qi + 1) + ". " + q.q; grp.appendChild(h);
+    const ru = document.createElement("span"); ru.className = "ru"; ru.textContent = q.ru; grp.appendChild(ru);
+    q.opts.forEach((op, oi) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.innerHTML = '<span class="key">' + "ABC"[oi] + "</span><span>" + op + "</span>";
+      b.addEventListener("click", () => {
+        if (readAnswered[qi]) return;
+        readAnswered[qi] = true; initAudio();
+        const kids = Array.from(grp.querySelectorAll(".opt"));
+        kids.forEach((k, ki) => {
+          k.disabled = true;
+          if (ki === q.a) k.classList.add("correct");
+          else if (ki === oi) k.classList.add("wrong");
+          else k.classList.add("dim");
+        });
+        if (oi === q.a) { award("rq" + qi, 10); sCorrect(); } else sWrong();
+        let n = 0; READ_QS.forEach((qq, i2) => { if (readAnswered[i2]) n++; });
+        if (n === READ_QS.length) completeStage(5);
+      });
+      grp.appendChild(b);
+    });
+    wrap.appendChild(grp);
+  });
+}
+
+/* ================= STAGE 7 : builder ================= */
+let bIdx = 0, bAnswer = [], bBankOrder = [], bFinished = false, bLock = false;
+function bShuffleBank() {
+  const words = BUILD_ITEMS[bIdx].words;
+  let order = shuffleArr(words.map((w, i) => i));
+  if (order.join(",") === words.map((w, i) => i).join(",")) order = order.reverse();
+  bBankOrder = order;
+}
+function renderBuild() {
+  const it = BUILD_ITEMS[bIdx];
+  $id("buildProg").textContent = bFinished ? "All 4 built ✓" : "Sentence " + (bIdx + 1) + " / 4";
+  $id("buildRuText").textContent = bFinished ? "Все предложения собраны! 🎉" : it.ru;
+  const zone = $id("buildAnswer"); zone.innerHTML = ""; zone.classList.remove("ok", "bad");
+  if (!bAnswer.length) {
+    const ph = document.createElement("span"); ph.className = "placeholder";
+    ph.textContent = bFinished ? "Great work! Press «Practice again» to replay." : "Click the words below…";
+    zone.appendChild(ph);
+  }
+  bAnswer.forEach(wi => {
+    const c = document.createElement("button");
+    c.className = "wchip in-answer"; c.textContent = it.words[wi];
+    c.addEventListener("click", () => { if (bLock || bFinished) return; sClick(); bAnswer = bAnswer.filter(x => x !== wi); renderBuild(); });
+    zone.appendChild(c);
+  });
+  const bank = $id("buildBank"); bank.innerHTML = "";
+  if (!bFinished) bBankOrder.forEach(wi => {
+    if (bAnswer.indexOf(wi) !== -1) return;
+    const c = document.createElement("button");
+    c.className = "wchip"; c.textContent = it.words[wi];
+    c.addEventListener("click", () => { if (bLock) return; sClick(); bAnswer.push(wi); renderBuild(); });
+    bank.appendChild(c);
+  });
+  $id("buildCheckBtn").disabled = bFinished;
+  $id("buildRevealBtn").disabled = bFinished;
+  $id("buildClearBtn").textContent = bFinished ? "↺ Practice again" : "⌫ Clear";
+}
+function bAdvance(revealed) {
+  bLock = true;
+  setTimeout(() => {
+    bLock = false; bAnswer = [];
+    if (bIdx < BUILD_ITEMS.length - 1) { bIdx++; bShuffleBank(); renderBuild(); $id("buildMsg").textContent = ""; }
+    else {
+      bFinished = true; renderBuild();
+      const m = $id("buildMsg"); m.textContent = "All 4 sentences built! Все предложения собраны! 🏗️"; m.className = "msg good";
+      completeStage(7);
+    }
+  }, revealed ? 1100 : 900);
+}
+$id("buildCheckBtn").addEventListener("click", () => {
+  initAudio();
+  if (bFinished || bLock) return;
+  const it = BUILD_ITEMS[bIdx];
+  const attempt = bAnswer.map(wi => it.words[wi]).join(" ");
+  const zone = $id("buildAnswer"), msg = $id("buildMsg");
+  if (attempt === it.words.join(" ")) {
+    zone.classList.add("ok"); msg.textContent = "Correct! ✓ Правильно!"; msg.className = "msg good";
+    award("build" + bIdx, 15); sCorrect();
+    speak(attempt, 0.85);
+    bAdvance(false);
+  } else {
+    void zone.offsetWidth; zone.classList.add("bad");
+    msg.textContent = bAnswer.length < it.words.length ? "Use all the words! Используй все слова." : "Not quite — hint: start with “" + it.words[0] + "”. Попробуй ещё раз.";
+    msg.className = "msg bad"; sWrong();
+    setTimeout(() => zone.classList.remove("bad"), 500);
+  }
+});
+$id("buildClearBtn").addEventListener("click", () => {
+  sClick();
+  if (bFinished) { bFinished = false; bIdx = 0; bAnswer = []; bShuffleBank(); renderBuild(); $id("buildMsg").textContent = ""; return; }
+  bAnswer = []; renderBuild();
+});
+$id("buildRevealBtn").addEventListener("click", () => {
+  if (bFinished || bLock) return;
+  sClick();
+  const it = BUILD_ITEMS[bIdx];
+  bAnswer = it.words.map((w, i) => i); renderBuild();
+  $id("buildAnswer").classList.add("ok");
+  const msg = $id("buildMsg"); msg.textContent = "Answer shown — read it out loud! Прочитай вслух."; msg.className = "msg";
+  speak(it.words.join(" "), 0.8);
+  bAdvance(true);
+});
+
+/* ================= STAGE 8 : speaking ================= */
+function initSpeak() {
+  const wrap = $id("speakWrap"); wrap.innerHTML = "";
+  SPEAK_ITEMS.forEach((s, i) => {
+    const card = document.createElement("div"); card.className = "speak-card";
+    const q = document.createElement("div"); q.className = "speak-q"; q.textContent = (i + 1) + ". " + s.q; card.appendChild(q);
+    const ru = document.createElement("div"); ru.className = "ru"; ru.textContent = s.ru; card.appendChild(ru);
+    const model = document.createElement("div"); model.className = "speak-model";
+    const say = document.createElement("button"); say.textContent = "🔊"; say.title = "Listen to the model";
+    say.addEventListener("click", () => { initAudio(); speak(s.m, 0.85); });
+    const mtxt = document.createElement("span"); mtxt.innerHTML = "<b>Model:</b> " + s.m;
+    model.appendChild(say); model.appendChild(mtxt); card.appendChild(model);
+    const lbl = document.createElement("label"); lbl.className = "check";
+    const cb = document.createElement("input"); cb.type = "checkbox";
+    const ltxt = document.createElement("span"); ltxt.textContent = "I said it out loud ✓";
+    lbl.appendChild(cb); lbl.appendChild(ltxt); card.appendChild(lbl);
+    cb.addEventListener("change", () => {
+      initAudio();
+      lbl.classList.toggle("done", cb.checked);
+      card.classList.toggle("done", cb.checked);
+      if (cb.checked) { award("speak" + i, 10); sCorrect(); } else sClick();
+      let n = 0; $$("#speakWrap input[type=checkbox]").forEach(x => { if (x.checked) n++; });
+      if (n === SPEAK_ITEMS.length) completeStage(8);
+    });
+    wrap.appendChild(card);
+  });
+}
+
+/* ================= STAGE 9 : quiz ================= */
+const quiz = { i: 0, correct: 0, streak: 0, best: 0, answered: false, wrong: [], finished: false, results: [] };
+function renderQuiz() {
+  const box = $id("quizBox");
+  if (quiz.finished) { renderQuizResult(); return; }
+  const q = QUIZ_ITEMS[quiz.i];
+  let dots = '<div class="qdots">';
+  QUIZ_ITEMS.forEach((qq, i) => {
+    let cls = "qdot";
+    if (i < quiz.results.length) cls += quiz.results[i] ? " done" : " miss";
+    else if (i === quiz.i) cls += " cur";
+    dots += '<span class="' + cls + '"></span>';
+  });
+  dots += "</div>";
+  const doneNote = state.done[9] ? '<p class="instr">Completed ✓ Best score: ' + state.quizBest + '/8 — retake for fun, XP already earned.</p>' : "";
+  box.innerHTML = dots + doneNote +
+    '<div class="quiz-top"><span class="quiz-count">QUESTION ' + (quiz.i + 1) + " / 8</span>" +
+    (quiz.streak >= 2 ? '<span class="streak">🔥 streak ×' + quiz.streak + "</span>" : "") + "</div>" +
+    '<div class="quiz-q">' + q.q + "</div>" +
+    '<div id="quizOpts">' + q.opts.map((op, oi) =>
+      '<button class="opt" data-oi="' + oi + '"><span class="key">' + "ABC"[oi] + "</span><span>" + op + "</span></button>").join("") + "</div>" +
+    '<div id="quizWhy"></div>' +
+    '<div class="btn-row"><button class="btn btn-blue" id="quizNextBtn" hidden>' +
+    (quiz.i === 7 ? "See results 🏁" : "Next question →") + "</button></div>";
+  $$("#quizOpts .opt").forEach(b => b.addEventListener("click", () => onQuizAnswer(Number(b.dataset.oi))));
+  $id("quizNextBtn").addEventListener("click", () => {
+    sClick();
+    if (quiz.i < 7) { quiz.i++; quiz.answered = false; renderQuiz(); }
+    else {
+      quiz.finished = true;
+      state.quizBest = Math.max(state.quizBest, quiz.correct);
+      completeStage(9); saveState(); renderQuizResult();
+      if (quiz.correct >= 6) { bigConfetti(); sFanfare(); }
+    }
+  });
+}
+function onQuizAnswer(oi) {
+  if (quiz.answered) return;
+  quiz.answered = true; initAudio();
+  const q = QUIZ_ITEMS[quiz.i];
+  const right = oi === q.a;
+  quiz.results.push(right);
+  $$("#quizOpts .opt").forEach((b, bi) => {
+    b.disabled = true;
+    if (bi === q.a) b.classList.add("correct");
+    else if (bi === oi) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  if (right) { quiz.correct++; quiz.streak++; quiz.best = Math.max(quiz.best, quiz.streak); award("quiz" + quiz.i, 10); sCorrect(); }
+  else {
+    quiz.streak = 0; sWrong();
+    quiz.wrong.push({ q: q.q, yours: q.opts[oi], right: q.opts[q.a], why: q.why });
+  }
+  $id("quizWhy").innerHTML = '<div class="why-box"><b>' + (right ? "✓ Correct! " : "✗ Answer: " + q.opts[q.a] + ". ") +
+    '</b><span class="ru">' + q.why + "</span></div>";
+  $id("quizNextBtn").hidden = false;
+  const top = $id("quizBox").querySelector(".quiz-top");
+  const old = top.querySelector(".streak"); if (old) old.remove();
+  if (quiz.streak >= 2) {
+    const st = document.createElement("span"); st.className = "streak"; st.textContent = "🔥 streak ×" + quiz.streak; top.appendChild(st);
+  }
+}
+function renderQuizResult() {
+  const box = $id("quizBox");
+  const score = quiz.correct, C = 2 * Math.PI * 70;
+  const grade = score === 8 ? "Perfect! Золото! 🥇" : score >= 6 ? "Great job! Отлично! 🎉" : score >= 4 ? "Good effort! Ещё немного практики 💪" : "Review the verbs and try again 📚";
+  const color = score >= 6 ? "#1F9D55" : score >= 4 ? "#F5A31B" : "#E8432E";
+  let wrongHtml = "";
+  if (quiz.wrong.length) {
+    wrongHtml = '<div class="wrong-review"><h3 style="font:800 .95rem \'Unbounded\';margin-bottom:6px">Review your mistakes <span class="ru">· разбор ошибок</span></h3><ul>' +
+      quiz.wrong.map(w => "<li>❓ " + w.q + "<br>your answer: <i>" + w.yours + "</i> → correct: <b>" + w.right + '</b><br><span class="ru">' + w.why + "</span></li>").join("") + "</ul></div>";
+  } else {
+    wrongHtml = '<p class="msg good" style="text-align:center">No mistakes! Ни одной ошибки! 🎯</p>';
+  }
+  box.innerHTML = '<div class="result-wrap">' +
+    '<div class="result-ring"><svg width="170" height="170" viewBox="0 0 170 170">' +
+    '<circle cx="85" cy="85" r="70" fill="none" stroke="#E3D9C4" stroke-width="13"/>' +
+    '<circle cx="85" cy="85" r="70" fill="none" stroke="' + color + '" stroke-width="13" stroke-linecap="round" stroke-dasharray="' + C + '" stroke-dashoffset="' + (C * (1 - score / 8)) + '" transform="rotate(-90 85 85)"/></svg>' +
+    '<div class="result-score">' + score + "/8</div></div>" +
+    '<div class="result-grade">' + grade + "</div>" +
+    '<div class="result-stats"><span class="chip">🔥 Best streak: ' + quiz.best + '</span><span class="chip">🏅 Best score: ' + state.quizBest + '/8</span><span class="chip">⚡ Total XP: ' + state.xp + "</span></div>" +
+    '<div class="btn-row" style="justify-content:center"><button class="btn" id="quizRetryBtn">↺ Try again</button>' +
+    '<button class="btn btn-green" id="quizCertBtn">🎓 Certificate &amp; homework</button></div>' +
+    wrongHtml + "</div>";
+  $id("quizRetryBtn").addEventListener("click", () => {
+    sClick();
+    quiz.i = 0; quiz.correct = 0; quiz.streak = 0; quiz.best = 0; quiz.answered = false; quiz.wrong = []; quiz.finished = false; quiz.results = [];
+    renderQuiz();
+  });
+  $id("quizCertBtn").addEventListener("click", openModal);
+}
+
+/* ================= modal / certificate ================= */
+function lessonDate() {
+  return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+}
+function openModal() {
+  $id("statTime").textContent = fmtTime(TOTAL_SEC - state.remaining);
+  $id("statXp").textContent = state.xp;
+  let n = 0; for (let i = 1; i <= 9; i++) if (state.done[i]) n++;
+  $id("statStages").textContent = n + "/9";
+  $id("certPvName").textContent = state.name || "Student";
+  $id("certPvMeta").textContent = "Quiz score: " + state.quizBest + "/8 · XP: " + state.xp;
+  $id("certPvDate").textContent = lessonDate() + " · 90-minute online class";
+  $id("certNameInput").value = state.name;
+  $id("hwText").value = state.hw;
+  updateHwCount();
+  $id("modal").hidden = false;
+  document.body.style.overflow = "hidden";
+  $id("modalClose").focus();
+}
+function closeModal() {
+  $id("modal").hidden = true;
+  document.body.style.overflow = "";
+}
+$id("modalClose").addEventListener("click", closeModal);
+$id("modalScrim").addEventListener("click", closeModal);
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !$id("modal").hidden) closeModal(); });
+$id("certNameInput").addEventListener("input", () => {
+  state.name = $id("certNameInput").value.trim();
+  $id("certPvName").textContent = state.name || "Student";
+  saveState();
+});
+function updateHwCount() {
+  const words = $id("hwText").value.trim().split("\n").join(" ").split(" ").filter(Boolean).length;
+  $id("hwCount").textContent = words;
+}
+let hwTimer = null;
+$id("hwText").addEventListener("input", () => {
+  updateHwCount();
+  clearTimeout(hwTimer);
+  hwTimer = setTimeout(() => { state.hw = $id("hwText").value; saveState(); }, 600);
+});
+$id("hwSaveBtn").addEventListener("click", () => {
+  state.hw = $id("hwText").value; saveState(); sCorrect();
+  toast("Homework saved 💾 — see you next lesson!", "success");
+});
+function downloadTxt(filename, content) {
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 3000);
+}
+$id("dlVocabBtn").addEventListener("click", () => {
+  sClick();
+  const lines = ["ENGLISH LAB — LESSON 12 VOCABULARY", "Past Simple II: irregular verbs", "".padEnd(38, "="), ""];
+  VERBS.forEach(v => lines.push(v.b + " — " + v.p + "  " + v.ipa + "  — " + v.ru));
+  lines.push("", "Remember (last lesson): regular verbs + -ed", "worked /t/ · played /d/ · wanted /ɪd/", "", "Homework: write 5 sentences about your weekend.");
+  downloadTxt("lesson12-vocabulary.txt", lines.join("\n"));
+  toast("Vocabulary list downloaded 📄", "info");
+});
+$id("dlHwBtn").addEventListener("click", () => {
+  sClick();
+  const content = ["ENGLISH LAB — LESSON 12 · HOMEWORK", "Student: " + (state.name || "Student") + " · " + lessonDate(), "",
+    "Task: 5 sentences about your last weekend (went, had, bought, watched, played…)", "",
+    ($id("hwText").value.trim() || "(not written yet)"), ""].join("\n");
+  downloadTxt("lesson12-homework.txt", content);
+});
+$id("dlCertBtn").addEventListener("click", () => {
+  sClick();
+  const cv = document.createElement("canvas");
+  cv.width = 1200; cv.height = 850;
+  const cx = cv.getContext("2d");
+  const drawAll = () => {
+    cx.fillStyle = "#F6EFE0"; cx.fillRect(0, 0, 1200, 850);
+    cx.fillStyle = "#E8432E"; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(330, 0); cx.lineTo(0, 260); cx.closePath(); cx.fill();
+    cx.fillStyle = "#2B4BD8"; cx.beginPath(); cx.arc(1105, 790, 120, 0, 6.284); cx.fill();
+    cx.fillStyle = "#F5A31B";
+    for (let i = 0; i < 3; i++) cx.fillRect(1010 + i * 46, 58, 26, 92 - i * 22);
+    cx.strokeStyle = "#221C35"; cx.lineWidth = 12; cx.strokeRect(26, 26, 1148, 798);
+    cx.strokeStyle = "#E8432E"; cx.lineWidth = 3; cx.strokeRect(48, 48, 1104, 754);
+    cx.textAlign = "center"; cx.fillStyle = "#6B6380";
+    cx.font = "800 30px Unbounded, sans-serif"; cx.fillText("E N G L I S H   L A B", 600, 150);
+    cx.fillStyle = "#E8432E"; cx.font = "800 78px Unbounded, sans-serif"; cx.fillText("CERTIFICATE", 600, 248);
+    cx.fillStyle = "#6B6380"; cx.font = "400 26px Rubik, sans-serif"; cx.fillText("of completion", 600, 292);
+    const name = (state.name || "Student").slice(0, 40);
+    let size = 58;
+    cx.font = "600 " + size + "px Unbounded, sans-serif";
+    while (cx.measureText(name).width > 880 && size > 26) { size -= 3; cx.font = "600 " + size + "px Unbounded, sans-serif"; }
+    cx.fillStyle = "#221C35"; cx.fillText(name, 600, 402);
+    const nw = Math.min(cx.measureText(name).width + 70, 900);
+    cx.fillStyle = "#F5A31B"; cx.fillRect(600 - nw / 2, 424, nw, 8);
+    cx.fillStyle = "#221C35"; cx.font = "500 27px Rubik, sans-serif";
+    cx.fillText("has completed the 90-minute online class", 600, 492);
+    cx.fillStyle = "#2B4BD8"; cx.font = "800 33px Unbounded, sans-serif";
+    cx.fillText("Past Simple II — Irregular Verbs", 600, 548);
+    cx.fillStyle = "#6B6380"; cx.font = "400 24px Rubik, sans-serif";
+    cx.fillText("Quiz score: " + state.quizBest + "/8   ·   XP: " + state.xp + "   ·   " + lessonDate(), 600, 606);
+    cx.strokeStyle = "#E8432E"; cx.lineWidth = 6;
+    cx.beginPath(); cx.arc(1010, 660, 76, 0, 6.284); cx.stroke();
+    cx.lineWidth = 2; cx.beginPath(); cx.arc(1010, 660, 62, 0, 6.284); cx.stroke();
+    cx.fillStyle = "#E8432E"; cx.font = "800 40px Unbounded, sans-serif"; cx.fillText("A1", 1010, 656);
+    cx.font = "700 17px Rubik, sans-serif"; cx.fillText("PASSED", 1010, 690);
+    cx.textAlign = "left"; cx.fillStyle = "#221C35"; cx.font = "400 22px Rubik, sans-serif";
+    cx.fillText("— your English Lab teacher", 120, 720);
+    cx.strokeStyle = "#221C35"; cx.lineWidth = 2;
+    cx.beginPath(); cx.moveTo(120, 690); cx.lineTo(400, 690); cx.stroke();
+    cx.font = "700 15px Rubik, sans-serif"; cx.fillStyle = "#6B6380";
+    cx.fillText("ENGLISH LAB · LESSON 12 · RU → EN · ADULT BEGINNER", 120, 752);
+    cv.toBlob((blob) => {
+      if (!blob) { toast("Could not create the image 😔", "error"); return; }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "english-lab-certificate.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+      toast("Certificate downloaded 🎓 Молодец!", "success");
+      bigConfetti();
+    }, "image/png");
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawAll); else drawAll();
+});
+function resetAll() {
+  if (!confirm("Reset the whole lesson? All progress, XP and homework will be lost.")) return;
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ }
+  location.reload();
+}
+$id("resetAllBtn").addEventListener("click", resetAll);
+
+/* ================= boot ================= */
+function measureHeader() {
+  document.documentElement.style.setProperty("--hh", $id("topbar").offsetHeight + "px");
+}
+window.addEventListener("resize", () => { fxResize(); measureHeader(); });
+if (window.ResizeObserver) new ResizeObserver(measureHeader).observe($id("topbar"));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureHeader);
+document.addEventListener("pointerdown", initAudio, { once: true });
+window.addEventListener("beforeunload", saveState);
+
+buildRail(); buildPlan();
+initSort(); initSpell(); renderFlash(); initMatch(); initGaps(); initReadQs();
+bShuffleBank(); renderBuild(); initSpeak(); renderQuiz(); updateChalUI();
+
+document.body.classList.toggle("no-ru", !state.ru);
+$id("ruBtn").classList.toggle("on", state.ru);
+$id("ruBtn").setAttribute("aria-pressed", String(state.ru));
+$id("soundBtn").classList.toggle("off", !state.sound);
+$id("soundBtn").setAttribute("aria-pressed", String(state.sound));
+$id("soundBtn").innerHTML = (state.sound ? "🔊" : "🔇") + '<span class="lbl">Sound</span>';
+$id("xpVal").textContent = state.xp;
+for (let i = 1; i <= 9; i++) {
+  if (state.done[i]) {
+    const chip = $id("done-" + i); if (chip) chip.hidden = false;
+    const rb = $id("stageRail").querySelector('[data-go="' + i + '"]');
+    if (rb) rb.classList.add("done");
+  }
+}
+if (state.done[9]) $id("certBtn").hidden = false;
+if (state.done[6]) {
+  $id("breakTimeText").textContent = "0:00";
+  const bb = $id("breakStartBtn"); bb.disabled = true; bb.textContent = "Finished ✓";
+  $id("breakSkipBtn").disabled = true;
+}
+updateProgress(); updateTimerUI(); fxResize(); measureHeader();
+goToStage(state.stage || 0, true);
+if ((state.stage || 0) > 0) toast("Welcome back! Resumed at stage " + state.stage + " 👋", "info");
+</script>
+</body>
+</html>

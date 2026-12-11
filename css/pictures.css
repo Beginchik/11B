@@ -1,0 +1,6 @@
+.lesson-picture { margin: 0 0 1rem; }
+.lesson-picture img { display: block; max-width: 100%; width: min(100%, 520px); height: auto; border-radius: 12px; }
+.day-task .lesson-picture img { width: min(100%, 280px); }
+.lesson-picture-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: .5rem; }
+.lesson-picture-gallery img { width: 100%; }
+.lesson-day .lesson-welcome-picture { display:block; width:100%; height:auto; border-radius:12px; margin:.5rem 0 1rem; }

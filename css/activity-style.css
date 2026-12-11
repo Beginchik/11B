@@ -1,0 +1,74 @@
+.lesson-day [data-rule-kind]{
+  --rule-ink:#235b45;--rule-bg:#eaf7ed;
+  display:grid;grid-template-columns:minmax(8rem,10rem) minmax(0,1fr);
+  align-items:start;gap:.75rem;padding:.9rem 1rem;margin:.75rem 0;
+  background:var(--rule-bg);border-radius:0 12px 12px 0;
+  border-inline-start:4px solid var(--rule-ink);line-height:1.55;
+}
+.lesson-day [data-rule-kind]::before{
+  content:attr(data-rule-label);color:var(--rule-ink);font-weight:750;
+}
+.lesson-day [data-rule-kind=negative]{--rule-ink:#8b3528;--rule-bg:#fff0eb;}
+.lesson-day [data-rule-kind=question]{--rule-ink:#254e89;--rule-bg:#eaf2ff;}
+.lesson-day [data-rule-kind=note]{--rule-ink:#614185;--rule-bg:#f3ecfa;}
+.lesson-day .day-block{counter-reset:activity-item;}
+.lesson-day .day-task{
+  counter-increment:activity-item;position:relative;
+  padding-inline-start:3.4rem;background:#fff;
+}
+.lesson-day .day-task:nth-of-type(even){background:#f5f8fe;}
+.lesson-day .day-task::before{
+  content:counter(activity-item);position:absolute;inset:.8rem auto auto .8rem;
+  display:grid;place-items:center;min-width:1.9rem;height:1.9rem;padding-inline:.15rem;
+  background:var(--t);color:var(--a);border-radius:.6rem;font-weight:750;
+}
+.lesson-day .day-task:focus-within{border-color:var(--a);box-shadow:0 0 0 2px var(--t);}
+.lesson-day .day-task [role=status]{
+  width:fit-content;padding:.3rem .65rem;border-radius:.5rem;
+  background:#fff0df;color:#794610;
+}
+.lesson-day .day-task [data-outcome=correct]{background:#e2f5e8;color:#185838;}
+.lesson-day .day-block audio{padding:.35rem;background:var(--t);border-radius:999px;box-sizing:border-box;}
+.lesson-day .day-block details[open]{border-inline-start:4px solid var(--a);}
+@media(max-width:600px){
+  .lesson-day [data-rule-kind]{grid-template-columns:1fr;gap:.2rem;}
+  .lesson-day .day-task{padding-inline-start:3.1rem;}
+}
+
+/* Inline verb choices */
+.lesson-day:has(.lesson-nav button:nth-of-type(3).active) .day-task:has(>select) {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.35rem .55rem;
+}
+.lesson-day:has(.lesson-nav button:nth-of-type(3).active) .day-task>select {
+  order:-1;
+  width:5.5rem;
+  padding:.3rem .45rem;
+}
+.lesson-day:has(.lesson-nav button:nth-of-type(3).active) .day-task:has(>select)>p {
+  margin:0;
+}
+.lesson-day:has(.lesson-nav button:nth-of-type(3).active) .day-task>small {
+  margin:0;
+}
+/* Listening word gaps */
+.lesson-day:has(.lesson-nav button:nth-of-type(4).active) .day-task:has(> input) {
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:.35rem .65rem;
+}
+.lesson-day:has(.lesson-nav button:nth-of-type(4).active) .day-task:has(> input)>p {
+  margin:0;
+}
+.lesson-day:has(.lesson-nav button:nth-of-type(4).active) .day-task>input {
+  width:9ch;
+  min-width:6.5rem;
+  flex:0 0 auto;
+  padding:.3rem .55rem;
+}
+.lesson-day:has(.lesson-nav button:nth-of-type(4).active) .day-task:has(> input)>small {
+  margin:0;
+}

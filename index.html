@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>11B · How was your day?</title><link rel="stylesheet" href="css/lesson.css"><script defer src="js/lesson.js"></script><link rel="stylesheet" href="css/pictures.css"><script defer src="js/pictures.js"></script><link rel="stylesheet" href="css/day-theme.css"><link rel="stylesheet" href="css/activity-style.css"><script defer src="js/activity-style.js"></script><link rel="stylesheet" href="css/learning-focus.css"><script defer src="js/learning-focus.js"></script><link rel="stylesheet" href="css/short-answers.css"><script defer src="js/short-answers.js"></script><link rel="stylesheet" href="css/grammar-tables.css"><script defer src="js/grammar-tables.js"></script><link rel="stylesheet" href="css/revised-screens.css"></head><body><div id="root"></div><noscript>Enable JavaScript to use this lesson.</noscript><style>.lesson-nav .extra-practice-link{display:block;flex:0 0 auto;padding:.75rem .85rem;margin:.5rem .3rem;border:1px solid #59408d;border-radius:.65rem;background:#f2eafb;color:#422c72;font-weight:700;text-decoration:none}.lesson-nav .extra-practice-link:is(:hover,:focus-visible){outline:2px solid #59408d;outline-offset:2px}</style>
+<script id="extra-practice-menu">
+(() => {
+  const root = document.getElementById('root');
+  const observer = new MutationObserver(addLink);
+  function addLink() {
+    const nav = root.querySelector('.lesson-nav');
+    if (!nav || nav.querySelector('.extra-practice-link')) return;
+    const link = document.createElement('a');
+    link.className = 'extra-practice-link';
+    link.href = './additional.html';
+    link.textContent = 'Extra Practice';
+    nav.append(link);
+  }
+  observer.observe(root, {childList:true, subtree:true});
+  addLink();
+})();
+</script></body></html>

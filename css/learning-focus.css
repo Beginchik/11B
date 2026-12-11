@@ -1,0 +1,7 @@
+.lesson-day button.learning-target {font-weight:800;color:#6b391c;background:#ffedc8;border-radius:.2em;box-shadow:0 1px #e1b572;}
+.lesson-day button.learning-action {font-weight:800;text-decoration:underline;text-decoration-color:#586ca1;text-underline-offset:.2em;}
+.lesson-day .learning-instruction {background:#edf3ff;border-inline-start:4px solid #5774ae;padding:.75rem 1rem;border-radius:0 .6rem .6rem 0;}
+.lesson-day .learning-model {background:#edf7ef;border-inline-start:4px solid #46805a;padding:.7rem 1rem;border-radius:0 .6rem .6rem 0;}
+.lesson-day .learning-objective {padding:.6rem .85rem;border-inline-start:3px solid var(--b);background:var(--t);border-radius:0 .5rem .5rem 0;}
+.lesson-day [data-task-label]::before {content:attr(data-task-label);display:block;color:var(--a);font-size:.76rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;margin-bottom:.3rem;}
+.lesson-day .day-task:has([data-task-label]) {border-color:var(--b);background:var(--t);}
